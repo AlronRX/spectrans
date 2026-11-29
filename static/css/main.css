@@ -332,3 +332,208 @@ a {
         width: 160px;
     }
 }
+
+/* Мобильная навигация */
+
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+
+    width: 44px;
+    height: 44px;
+
+    background: transparent;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    width: 24px;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+/* Анимация открытия меню */
+
+.menu-toggle.active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+
+@media (max-width: 1100px) {
+
+    .header-inner {
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .menu-toggle {
+        display: flex;
+        margin-left: auto;
+    }
+
+    .navigation {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 0;
+        order: 3;
+    }
+
+    .navigation.active {
+        display: flex;
+    }
+
+    .navigation a {
+        padding: 14px 0;
+        border-bottom: 1px solid #ffffff15;
+    }
+
+    .header-inner > .button {
+        order: 4;
+        width: 100%;
+        text-align: center;
+    }
+
+    .logo img {
+        width: 160px;
+    }
+}
+
+/* Навигация на компьютере */
+
+@media (min-width: 1101px) {
+    .navigation {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+    }
+
+    .menu-toggle {
+        display: none;
+    }
+}
+
+/* Навигация на телефоне */
+
+@media (max-width: 1100px) {
+    .menu-toggle {
+        display: flex;
+    }
+
+    .navigation {
+        display: none;
+    }
+
+    .navigation.active {
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+/* ============================== */
+/* HEADER POLISH V1               */
+/* ============================== */
+
+.header {
+    padding: 12px 0;
+    border-bottom: 1px solid #ffffff10;
+}
+
+.logo {
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+.logo img {
+    width: 180px;
+    height: auto;
+}
+
+.navigation a {
+    position: relative;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.25s ease;
+}
+
+.navigation a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0;
+    height: 2px;
+    background: var(--accent);
+    transition: width 0.25s ease;
+}
+
+.navigation a:hover::after {
+    width: 100%;
+}
+
+.header .button {
+    transition: background 0.25s,
+                transform 0.25s,
+                box-shadow 0.25s;
+}
+
+.header .button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px #ffbf0030;
+}
+
+.header a:focus-visible,
+.header button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+@media (max-width: 1100px) {
+
+    .logo img {
+        width: 150px;
+    }
+
+    .navigation.active {
+        animation: menuFadeIn 0.3s ease;
+    }
+
+    .navigation a::after {
+        display: none;
+    }
+}
+
+@keyframes menuFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .header *,
+    .header *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
