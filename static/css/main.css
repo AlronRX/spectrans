@@ -1095,8 +1095,17 @@ button {
         transition: opacity 0.85s ease, transform 7.5s linear;
     }
 
-    .hero-content {
-        animation: appear 0.65s var(--ease-out) both;
+    .page-entry {
+        --enter-distance: 18px;
+        animation: appear 0.65s var(--ease-out) var(--page-entry-delay, 0s) backwards;
+    }
+
+    .page-entry:focus-within {
+        animation: none;
+    }
+
+    .hero-footer {
+        --page-entry-delay: 0.08s;
     }
 
     .logo,
@@ -1196,12 +1205,12 @@ button {
 
 @keyframes appear {
     from {
-        transform: translateY(8px);
+        translate: 0 var(--enter-distance, 8px);
         opacity: 0;
     }
 
     to {
-        transform: translateY(0);
+        translate: 0 0;
         opacity: 1;
     }
 }

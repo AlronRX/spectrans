@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
 
 {% block title %}Оставить заявку | СПЕЦТРАНС{% endblock %}
+{% block page_entry %}{% endblock %}
 
 {% block content %}
 <!-- Подключаем иконки FontAwesome -->
@@ -37,9 +38,6 @@
         border-radius: 20px;
         box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
         position: relative;
-        animation: fadeInSlideUp 0.8s ease-out forwards;
-        opacity: 0;
-        transform: translateY(30px);
     }
 
     /* Желтая декоративная линия сверху */
@@ -54,13 +52,6 @@
         background: linear-gradient(90deg, transparent, #ffc107, transparent);
         border-radius: 0 0 10px 10px;
         box-shadow: 0 0 20px rgba(255, 193, 7, 0.6);
-    }
-
-    @keyframes fadeInSlideUp {
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
     }
 
     .order-title {
@@ -253,10 +244,7 @@
         padding: 35px;
         border-radius: 20px;
         border: 1px solid rgba(255, 255, 255, 0.05);
-        animation: fadeInSlideUp 0.8s ease-out forwards;
-        opacity: 0;
-        transform: translateY(30px);
-        animation-delay: 0.2s;
+        --page-entry-delay: 0.12s;
         position: sticky; /* Памятка будет "прилипать" при скролле */
         top: 40px; 
     }
@@ -386,7 +374,7 @@
 <div class="page-layout">
 
     <!-- ЛЕВАЯ КОЛОНКА: ФОРМА -->
-    <div class="order-container">
+    <div class="order-container page-entry">
         <h2 class="order-title">Оставить <span>заявку</span></h2>
         <p class="order-subtitle">Заполните форму, и мы свяжемся с вами в течение 15 минут</p>
         
@@ -431,7 +419,7 @@
     </div>
 
     <!-- ПРАВАЯ КОЛОНКА: ПАМЯТКА -->
-    <div class="how-it-works">
+    <div class="how-it-works page-entry">
         <h2 class="how-title">Заказать спецтехнику <span>просто</span></h2>
         
         <div class="steps-grid">
