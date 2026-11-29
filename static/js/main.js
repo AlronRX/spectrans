@@ -62,3 +62,45 @@ if (slides.length > 0 && prevButton && nextButton && pauseButton && counter) {
         startSlider();
     }
 }
+
+
+const menuToggle = document.getElementById("menu-toggle");
+const navigation = document.getElementById("navigation");
+
+if (menuToggle && navigation) {
+
+    function closeMenu() {
+        menuToggle.classList.remove("active");
+        navigation.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Открыть меню");
+    }
+
+    menuToggle.addEventListener("click", function () {
+
+        const isOpen = navigation.classList.toggle("active");
+
+        menuToggle.classList.toggle("active", isOpen);
+
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+
+        menuToggle.setAttribute(
+            "aria-label",
+            isOpen ? "Закрыть меню" : "Открыть меню"
+        );
+
+    });
+
+    navigation.querySelectorAll("a").forEach(function (link) {
+
+        link.addEventListener("click", closeMenu);
+
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            closeMenu();
+        }
+    });
+
+}
