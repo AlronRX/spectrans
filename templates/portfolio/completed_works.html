@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Выполненные работы — СПЕЦТРАНС{% endblock %}
+
+{% block content %}
+<section id="completed-works" class="section completed-works-page" aria-labelledby="completed-works-title">
+    <div class="container">
+        <h1 id="completed-works-title">Выполненные работы</h1>
+
+        <div class="services-grid completed-works-grid">
+            <a class="service-card completed-works-folder"
+               href="{% url 'portfolio:vis_works' %}"
+               aria-labelledby="vis-folder-title vis-folder-action">
+                <img class="completed-works-folder-preview"
+                     src="{% static 'images/completed-works/lena-bridge-infographic.webp' %}"
+                     alt="" width="1536" height="1024" decoding="async">
+                <div class="completed-works-folder-details">
+                    <div class="completed-work-company">
+                        <img class="completed-work-logo" src="{% static 'images/completed-works/vis.svg' %}" alt="" width="228" height="164">
+                        <h2 id="vis-folder-title">Группа компаний «ВИС»</h2>
+                    </div>
+                    <ul class="completed-works-project-list">
+                        <li>Мост через Лену</li>
+                        <li>Государственная филармония Якутии</li>
+                        <li>SMART-поликлиника в Якутске</li>
+                    </ul>
+                    <p id="vis-folder-action" class="completed-works-folder-action">Смотреть 3 проекта</p>
+                </div>
+            </a>
+
+            <article class="service-card completed-works-company-card">
+                <div class="completed-work-company">
+                    <img class="completed-work-logo" src="{% static 'images/completed-works/siboil.png' %}" alt="" width="240" height="240" loading="lazy">
+                    <h2>ООО «СибОйл»</h2>
+                </div>
+                <p>Заправочные станции в Якутске</p>
+            </article>
+
+            <article class="service-card completed-works-company-card">
+                <div class="completed-work-company">
+                    <img class="completed-work-logo" src="{% static 'images/completed-works/yakutcement.png' %}" alt="" width="385" height="108" loading="lazy">
+                    <h2>АО «Якутцемент»</h2>
+                </div>
+            </article>
+        </div>
+
+        <p class="completed-works-other">Иные строительно-производственные компании</p>
+    </div>
+</section>
+{% endblock %}
