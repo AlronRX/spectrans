@@ -3,7 +3,7 @@
 {% block title %}Оставить заявку | СПЕЦТРАНС{% endblock %}
 
 {% block content %}
-<!-- Подключаем иконки FontAwesome (для кнопки и замочка) -->
+<!-- Подключаем иконки FontAwesome -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 <style>
@@ -14,38 +14,48 @@
         margin: 0;
     }
 
-    /* Общий контейнер с плавным появлением (эффект стекла) */
+    /* --- ОБЩИЙ КОНТЕЙНЕР --- */
+    .page-layout {
+        display: flex;
+        justify-content: space-between; /* Разносим форму влево, памятку вправо */
+        align-items: flex-start;
+        gap: 30px;
+        max-width: 1400px; /* Расширили общий контейнер */
+        margin: 60px auto;
+        padding: 0 40px;
+    }
+
+    /* --- ЛЕВАЯ КОЛОНКА: ФОРМА --- */
     .order-container {
+        flex: 0 0 62%; /* Форма занимает 62% ширины (чуть левее) */
         max-width: 850px; 
-        margin: 80px auto 100px auto; /* Добавили отступ снизу, чтобы кнопка не обрезалась */
         padding: 40px;
-        background: rgba(30, 30, 30, 0.85); 
-        backdrop-filter: blur(10px); 
-        -webkit-backdrop-filter: blur(10px);
-        border: 1px solid rgba(255, 255, 255, 0.05);
-        border-radius: 15px;
-        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        background: rgba(25, 27, 33, 0.85); /* Сделали фон чуть темнее и прозрачнее */
+        backdrop-filter: blur(15px); 
+        -webkit-backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.08); /* Чуть более заметная рамка */
+        border-radius: 20px;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
         position: relative;
         animation: fadeInSlideUp 0.8s ease-out forwards;
         opacity: 0;
         transform: translateY(30px);
     }
 
-    /* Желтая декоративная линия сверху карточки */
+    /* Желтая декоративная линия сверху */
     .order-container::before {
         content: "";
         position: absolute;
         top: 0;
         left: 50%;
         transform: translateX(-50%);
-        width: 150px;
-        height: 3px;
-        background: #ffc107;
+        width: 180px;
+        height: 4px;
+        background: linear-gradient(90deg, transparent, #ffc107, transparent);
         border-radius: 0 0 10px 10px;
-        box-shadow: 0 0 15px #ffc107;
+        box-shadow: 0 0 20px rgba(255, 193, 7, 0.6);
     }
 
-    /* Анимация появления */
     @keyframes fadeInSlideUp {
         to {
             opacity: 1;
@@ -56,14 +66,21 @@
     .order-title {
         color: #fff;
         text-align: center;
-        font-size: 2rem;
-        margin-bottom: 30px;
+        font-size: 2.2rem;
+        margin-bottom: 10px;
         text-transform: uppercase;
         letter-spacing: 1px;
     }
 
     .order-title span {
         color: #ffc107;
+    }
+
+    .order-subtitle {
+        text-align: center;
+        color: #888;
+        font-size: 0.95rem;
+        margin-bottom: 35px;
     }
 
     /* --- СЕТКА ДЛЯ ФОРМЫ --- */
@@ -73,13 +90,11 @@
         gap: 20px; 
     }
 
-    /* Стили для полей */
     .form-group {
         margin-bottom: 0; 
         position: relative;
     }
 
-    /* Поля на всю ширину */
     .form-group:has(textarea), 
     .checkbox-group,           
     .btn-submit,
@@ -96,45 +111,43 @@
         transition: color 0.3s ease;
     }
 
-    /* Убрали отступ слева, теперь текст пишется ровно */
     .form-group input, 
     .form-group select, 
     .form-group textarea {
         width: 100%;
-        padding: 15px; 
-        background-color: rgba(42, 42, 42, 0.7);
-        border: 2px solid rgba(68, 68, 68, 0.8);
-        border-radius: 8px;
+        padding: 16px; 
+        background-color: rgba(15, 17, 21, 0.6); /* Темные поля */
+        border: 2px solid rgba(68, 68, 68, 0.6);
+        border-radius: 10px;
         color: #fff;
         font-size: 1rem;
         font-family: inherit;
         box-sizing: border-box;
         transition: all 0.3s ease;
+        box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);
     }
 
-    /* Иконка календаря */
     input[type="date"]::-webkit-calendar-picker-indicator {
         filter: invert(1);
         cursor: pointer;
     }
 
-    /* Эффекты полей */
     .form-group input:hover, 
     .form-group select:hover, 
     .form-group textarea:hover {
         border-color: #888;
+        background-color: rgba(15, 17, 21, 0.8);
     }
 
     .form-group input:focus, 
     .form-group select:focus, 
     .form-group textarea:focus {
         border-color: #ffc107;
-        box-shadow: 0 0 15px rgba(255, 193, 7, 0.2);
+        box-shadow: 0 0 20px rgba(255, 193, 7, 0.15), inset 0 2px 5px rgba(0,0,0,0.2);
         outline: none;
-        background-color: rgba(51, 51, 51, 0.9);
+        background-color: rgba(20, 22, 28, 0.9);
     }
 
-    /* Чекбокс */
     .checkbox-group {
         display: flex;
         align-items: flex-start;
@@ -153,23 +166,23 @@
     .checkbox-group label {
         margin-bottom: 0;
         font-size: 0.9rem;
-        color: #bbb;
+        color: #999;
         cursor: pointer;
     }
 
-    /* --- КНОПКА С ГРАДИЕНТОМ И ИКОНКОЙ --- */
+    /* --- КНОПКА --- */
     .btn-submit {
         display: flex;
         justify-content: center;
         align-items: center;
-        gap: 10px;
+        gap: 12px;
         width: 100%;
         padding: 18px;
         margin-top: 10px; 
         background: linear-gradient(135deg, #ffc107, #ff9800);
         color: #111;
         border: none;
-        border-radius: 8px;
+        border-radius: 10px;
         font-size: 1.2rem;
         font-weight: 800;
         text-transform: uppercase;
@@ -177,6 +190,7 @@
         transition: all 0.3s ease;
         position: relative;
         overflow: hidden;
+        box-shadow: 0 4px 15px rgba(255, 193, 7, 0.2);
     }
 
     .btn-submit i {
@@ -185,25 +199,23 @@
 
     .btn-submit:hover {
         background: linear-gradient(135deg, #ffca28, #ffa726);
-        transform: translateY(-3px);
-        box-shadow: 0 8px 20px rgba(255, 193, 7, 0.4);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(255, 193, 7, 0.4);
     }
 
     .btn-submit:hover i {
-        transform: translateX(5px) translateY(-2px); /* Иконка самолетика улетает */
+        transform: translateX(5px) translateY(-2px); 
     }
 
     .btn-submit:active {
         transform: translateY(1px);
-        box-shadow: 0 4px 10px rgba(255, 193, 7, 0.3);
     }
 
-    /* Текст про безопасность под кнопкой */
     .security-text {
         text-align: center;
-        color: #777;
+        color: #666;
         font-size: 0.8rem;
-        margin-top: -5px;
+        margin-top: 5px;
     }
 
     .security-text i {
@@ -211,7 +223,6 @@
         margin-right: 5px;
     }
 
-    /* Ошибки */
     .errorlist {
         color: #ff5252;
         list-style: none;
@@ -221,73 +232,234 @@
     }
 
     .form-group select option {
-        background-color: #2a2a2a;
+        background-color: #1a1c22;
         color: #fff;
     }
 
-    /* Убираем белый фон автозаполнения */
     input:-webkit-autofill,
     input:-webkit-autofill:hover, 
     input:-webkit-autofill:focus, 
     input:-webkit-autofill:active{
-        -webkit-box-shadow: 0 0 0 30px #2a2a2a inset !important;
+        -webkit-box-shadow: 0 0 0 30px #15171c inset !important;
         -webkit-text-fill-color: white !important;
         transition: background-color 5000s ease-in-out 0s;
     }
 
+    /* --- ПРАВАЯ КОЛОНКА: ПАМЯТКА --- */
+    .how-it-works {
+        flex: 0 0 32%; /* Занимает 32% ширины */
+        max-width: 400px;
+        background: rgba(25, 27, 33, 0.6);
+        padding: 35px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        animation: fadeInSlideUp 0.8s ease-out forwards;
+        opacity: 0;
+        transform: translateY(30px);
+        animation-delay: 0.2s;
+        position: sticky; /* Памятка будет "прилипать" при скролле */
+        top: 40px; 
+    }
+
+    .how-title {
+        font-size: 1.5rem;
+        margin-bottom: 30px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        line-height: 1.3;
+        color: #fff;
+    }
+
+    .how-title span {
+        color: #ffc107; 
+    }
+
+    .steps-grid {
+        display: flex;
+        flex-direction: column; 
+        gap: 30px;
+    }
+
+    .step-item {
+        display: flex;
+        gap: 15px;
+        align-items: flex-start;
+        transition: transform 0.3s ease;
+    }
+
+    .step-item:hover {
+        transform: translateX(5px); /* Легкий сдвиг при наведении */
+    }
+
+    .step-number {
+        font-size: 2.5rem;
+        font-weight: 900;
+        color: #ffc107;
+        line-height: 1;
+        text-shadow: 0 0 15px rgba(255, 193, 7, 0.3); 
+    }
+
+    .step-item p {
+        color: #aaa; 
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin: 0;
+        padding-top: 5px; 
+    }
+
+    .step-phone {
+        color: #ffc107;
+        font-weight: bold;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .step-phone:hover {
+        color: #e0a800;
+        text-decoration: underline;
+    }
+
+    /* Дополнительные элементы в памятке */
+    .help-box {
+        margin-top: 40px;
+        padding-top: 30px;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        text-align: center;
+    }
+
+    .help-box p {
+        color: #888;
+        font-size: 0.9rem;
+        margin-bottom: 15px;
+    }
+
+    .btn-call {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: transparent;
+        color: #ffc107;
+        border: 2px solid #ffc107;
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-weight: bold;
+        font-size: 1rem;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .btn-call:hover {
+        background: #ffc107;
+        color: #111;
+        box-shadow: 0 0 15px rgba(255, 193, 7, 0.4);
+    }
+
     /* --- АДАПТИВНОСТЬ --- */
+    @media (max-width: 1100px) {
+        .page-layout {
+            flex-direction: column; 
+            align-items: center;
+            padding: 0 20px;
+            margin: 40px auto;
+        }
+        .order-container, .how-it-works {
+            flex: 0 0 100%;
+            width: 100%;
+            max-width: 850px;
+        }
+        .how-it-works {
+            position: static; /* Убираем прилипание на телефонах */
+        }
+    }
+
     @media (max-width: 768px) {
         form {
             grid-template-columns: 1fr; 
         }
         .order-container {
-            margin: 20px auto 40px auto;
-            padding: 20px;
+            padding: 25px;
         }
     }
 </style>
 
-<div class="order-container">
-    <h2 class="order-title">Оставить <span>заявку</span></h2>
-    
-    <form method="post">
-        {% csrf_token %}
+<!-- ОБЕРТКА ДЛЯ ДВУХ КОЛОНОК -->
+<div class="page-layout">
+
+    <!-- ЛЕВАЯ КОЛОНКА: ФОРМА -->
+    <div class="order-container">
+        <h2 class="order-title">Оставить <span>заявку</span></h2>
+        <p class="order-subtitle">Заполните форму, и мы свяжемся с вами в течение 15 минут</p>
         
-        {% for field in form %}
-            {% if field.name == 'consent' %}
-                <div class="checkbox-group">
-                    {{ field }}
-                    <label for="{{ field.id_for_label }}">
-                        {{ field.label }} {% if field.field.required %}<span style="color: red;">*</span>{% endif %}
-                    </label>
-                </div>
-                {{ field.errors }}
-            {% else %}
-                <div class="form-group">
-                    <label for="{{ field.id_for_label }}">
-                        {{ field.label }} {% if field.field.required %}<span style="color: #ffc107;">*</span>{% endif %}
-                    </label>
-                    
-                    {{ field }}
-                    {% if field.errors %}
-                        <ul class="errorlist">
-                            {% for error in field.errors %}
-                                <li>{{ error }}</li>
-                            {% endfor %}
-                        </ul>
-                    {% endif %}
-                </div>
-            {% endif %}
-        {% endfor %}
+        <form method="post">
+            {% csrf_token %}
+            
+            {% for field in form %}
+                {% if field.name == 'consent' %}
+                    <div class="checkbox-group">
+                        {{ field }}
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }} {% if field.field.required %}<span style="color: red;">*</span>{% endif %}
+                        </label>
+                    </div>
+                    {{ field.errors }}
+                {% else %}
+                    <div class="form-group">
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }} {% if field.field.required %}<span style="color: #ffc107;">*</span>{% endif %}
+                        </label>
+                        
+                        {{ field }}
+                        {% if field.errors %}
+                            <ul class="errorlist">
+                                {% for error in field.errors %}
+                                    <li>{{ error }}</li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            {% endfor %}
 
-        <button type="submit" class="btn-submit">
-            Отправить заявку <i class="fa-solid fa-paper-plane"></i>
-        </button>
+            <button type="submit" class="btn-submit">
+                Отправить заявку <i class="fa-solid fa-paper-plane"></i>
+            </button>
 
-        <div class="security-text">
-            <i class="fa-solid fa-lock"></i> Ваши данные защищены и не передаются третьим лицам
+            <div class="security-text">
+                <i class="fa-solid fa-lock"></i> Ваши данные защищены и не передаются третьим лицам
+            </div>
+        </form>
+    </div>
+
+    <!-- ПРАВАЯ КОЛОНКА: ПАМЯТКА -->
+    <div class="how-it-works">
+        <h2 class="how-title">Заказать спецтехнику <span>просто</span></h2>
+        
+        <div class="steps-grid">
+            <div class="step-item">
+                <div class="step-number">01</div>
+                <p>Позвоните оператору или оставьте заявку через форму.</p>
+            </div>
+            
+            <div class="step-item">
+                <div class="step-number">02</div>
+                <p>Назовите, какая техника вам нужна, для каких работ и на какой срок.</p>
+            </div>
+            
+            <div class="step-item">
+                <div class="step-number">03</div>
+                <p>Менеджер сделает расчеты. Техника будет доставлена в течение суток.</p>
+            </div>
         </div>
-    </form>
+
+        <!-- Дополнительный блок с кнопкой звонка -->
+        <div class="help-box">
+            <p>Нужна помощь с выбором?</p>
+            <a href="tel:+79142210353" class="btn-call">
+                <i class="fa-solid fa-phone"></i> Позвонить
+            </a>
+        </div>
+    </div>
+
 </div>
 
 <!-- Скрипт маски телефона -->
