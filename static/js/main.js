@@ -3,6 +3,8 @@ const prevButton = document.getElementById("prev-slide");
 const nextButton = document.getElementById("next-slide");
 const pauseButton = document.getElementById("pause-slider");
 const counter = document.getElementById("slide-counter");
+const caption = document.getElementById("slide-caption");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 if (slides.length > 0 && prevButton && nextButton && pauseButton && counter) {
 
@@ -20,14 +22,19 @@ if (slides.length > 0 && prevButton && nextButton && pauseButton && counter) {
             String(currentSlide + 1).padStart(2, "0") +
             " / " +
             String(slides.length).padStart(2, "0");
+        if (caption) {
+            caption.textContent = slides[currentSlide].dataset.caption;
+        }
     }
 
     nextButton.addEventListener("click", function () {
         showSlide(currentSlide + 1);
+        if (timer !== null) startSlider();
     });
 
     prevButton.addEventListener("click", function () {
         showSlide(currentSlide - 1);
+        if (timer !== null) startSlider();
     });
 
     function startSlider() {
@@ -35,7 +42,7 @@ if (slides.length > 0 && prevButton && nextButton && pauseButton && counter) {
 
         timer = setInterval(function () {
             showSlide(currentSlide + 1);
-        }, 5000);
+        }, 6500);
 
         pauseButton.textContent = "Пауза";
     }
@@ -54,15 +61,39 @@ if (slides.length > 0 && prevButton && nextButton && pauseButton && counter) {
         }
     });
 
-    showSlide(0);
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (reducedMotion.matches) {
         stopSlider();
     } else {
         startSlider();
     }
+
+    reducedMotion.addEventListener("change", function (event) {
+        if (event.matches) stopSlider();
+    });
 }
 
+if ("IntersectionObserver" in window) {
+    const revealItems = document.querySelectorAll("[data-reveal]");
+    const revealObserver = new IntersectionObserver(function (entries) {
+        for (const entry of entries) {
+            if (entry.isIntersecting) {
+                entry.target.classList.remove("reveal-pending");
+                revealObserver.unobserve(entry.target);
+            }
+        }
+    }, { threshold: 0.08 });
+
+    for (const item of revealItems) {
+        if (item.getBoundingClientRect().top >= window.innerHeight) {
+            item.classList.add("reveal-pending");
+            revealObserver.observe(item);
+            item.addEventListener("focusin", function () {
+                item.classList.remove("reveal-pending");
+                revealObserver.unobserve(item);
+            }, { once: true });
+        }
+    }
+}
 
 const menuToggle = document.getElementById("menu-toggle");
 const navigation = document.getElementById("navigation");
@@ -98,90 +129,10 @@ if (menuToggle && navigation) {
     });
 
     document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape") {
+        if (event.key === "Escape" && navigation.classList.contains("active")) {
             closeMenu();
+            menuToggle.focus();
         }
     });
 
-}
-
-/* ============================== */
-/* PREMIUM WHITE HEADER V2        */
-/* ============================== */
-
-.header {
-    background: #ffffff;
-    color: var(--dark);
-    padding: 10px 0;
-    border-bottom: 3px solid var(--accent);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-}
-
-/* Логотип */
-
-.logo {
-    background: transparent;
-    padding: 0;
-    border-radius: 0;
-}
-
-.logo img {
-    width: 190px;
-    height: auto;
-    display: block;
-}
-
-/* Навигация */
-
-.navigation {
-    gap: 24px;
-}
-
-.navigation a {
-    color: #252a31;
-    font-size: 15px;
-    font-weight: 600;
-    white-space: nowrap;
-}
-
-.navigation a:hover {
-    color: #9c7400;
-}
-
-.navigation a::after {
-    background: var(--accent);
-}
-
-/* Кнопка звонка */
-
-.header .button {
-    border-radius: 8px;
-    padding: 12px 24px;
-    white-space: nowrap;
-}
-
-/* Мобильное меню */
-
-.menu-toggle {
-    border: 1px solid #dddddd;
-    background: #f4f5f7;
-}
-
-.menu-toggle span {
-    background: var(--dark);
-}
-
-@media (max-width: 1100px) {
-
-    .logo img {
-        width: 150px;
-    }
-
-    .navigation a {
-        border-bottom: 1px solid #e5e7eb;
-    }
-
-    .navigation {
-        gap: 0;
-    }
 }

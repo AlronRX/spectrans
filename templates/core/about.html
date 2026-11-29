@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}О компании — СПЕЦТРАНС{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container about-layout">
+        <div>
+            <p class="section-label">О компании</p>
+            <h1>ООО «СПЕЦТРАНС»</h1>
+            <p class="page-lead">Предоставляем спецтехнику в аренду на территории Республики Саха (Якутия).</p>
+            <p>В парке более 20 единиц техники для строительных, транспортных и производственных задач. Работаем со строительными предприятиями, малым бизнесом и частными заказчиками.</p>
+            <a href="{% url 'equipment:catalog' %}" class="button">Каталог техники</a>
+        </div>
+        <img src="{% static 'images/hero/zoomlion.png' %}" alt="Бульдозер ZOOMLION из парка СПЕЦТРАНС">
+    </div>
+</section>
+{% endblock %}
