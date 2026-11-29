@@ -11,7 +11,7 @@ class OrderForm(forms.ModelForm):
             'email': forms.EmailInput(attrs={'placeholder': 'example@mail.ru'}),
             'phone': forms.TextInput(attrs={'placeholder': '+7 (999) 123-45-67'}),
             'purpose': forms.Textarea(attrs={'rows': 3}),
-            'duration': forms.TextInput(attrs={'placeholder': 'Например: 3 дня'}),
+            'duration': forms.DateInput(attrs={'type': 'date'}),
             'location': forms.TextInput(attrs={'placeholder': 'Например: г. Якутск, ул. Ленина 1'}),
             'comment': forms.Textarea(attrs={'rows': 3}),
         }
