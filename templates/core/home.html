@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}
 СПЕЦТРАНС — Аренда спецтехники в Якутии
@@ -119,6 +120,69 @@
             малым бизнесом и физическими лицами.
         </p>
 
+    </div>
+</section>
+
+<section id="completed-works" class="section" aria-labelledby="completed-works-title">
+    <div class="container">
+        <h2 id="completed-works-title">Выполненные работы</h2>
+
+        <div class="services-grid completed-works-grid">
+            <article class="service-card completed-work-featured">
+                <div class="completed-work-company">
+                    <img class="completed-work-logo" src="{% static 'images/completed-works/vis.svg' %}" alt="" width="228" height="164" loading="lazy">
+                    <p class="section-label">Группа компаний «ВИС»</p>
+                </div>
+                <h3>Мостовой переход через реку Лену</h3>
+                <figure class="completed-work-photo">
+                    <img
+                        src="{% static 'images/completed-works/lena-bridge-construction.jpg' %}"
+                        alt="Левобережная стройплощадка Ленского моста у села Старая Табага"
+                        width="1280"
+                        height="848"
+                        loading="lazy"
+                        decoding="async"
+                    >
+                    <figcaption>
+                        <a href="https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B5%D0%B2%D0%BE%D0%B1%D0%B5%D1%80%D0%B5%D0%B6%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D0%BA%D0%B0_%D0%9B%D0%B5%D0%BD%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%BC%D0%BE%D1%81%D1%82%D0%B0.jpg">Фото Legioner2016</a> ·
+                        <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+                    </figcaption>
+                </figure>
+            </article>
+
+            <article class="service-card">
+                <div class="completed-work-company">
+                    <img class="completed-work-logo" src="{% static 'images/completed-works/vis.svg' %}" alt="" width="228" height="164" loading="lazy">
+                    <p class="section-label">Группа компаний «ВИС»</p>
+                </div>
+                <h3>Государственная филармония Республики Саха (Якутия)</h3>
+            </article>
+
+            <article class="service-card">
+                <div class="completed-work-company">
+                    <img class="completed-work-logo" src="{% static 'images/completed-works/vis.svg' %}" alt="" width="228" height="164" loading="lazy">
+                    <p class="section-label">Группа компаний «ВИС»</p>
+                </div>
+                <h3>Поликлиника в Якутске</h3>
+            </article>
+
+            <article class="service-card">
+                <div class="completed-work-company">
+                    <img class="completed-work-logo" src="{% static 'images/completed-works/siboil.png' %}" alt="" width="240" height="240" loading="lazy">
+                    <p class="section-label">ООО «СибОйл»</p>
+                </div>
+                <h3>Заправочные станции в Якутске</h3>
+            </article>
+
+            <article class="service-card">
+                <div class="completed-work-company">
+                    <img class="completed-work-logo" src="{% static 'images/completed-works/yakutcement.png' %}" alt="" width="385" height="108" loading="lazy">
+                    <h3>АО «Якутцемент»</h3>
+                </div>
+            </article>
+        </div>
+
+        <p>Иные строительно-производственные компании</p>
     </div>
 </section>
 

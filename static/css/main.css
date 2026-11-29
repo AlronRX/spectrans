@@ -180,6 +180,61 @@ a {
     margin-bottom: 0;
 }
 
+/* Выполненные работы */
+
+.completed-works-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.completed-work-company {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin-bottom: 10px;
+}
+
+.completed-work-company .section-label {
+    margin: 0;
+}
+
+.completed-work-logo {
+    display: block;
+    width: auto;
+    height: 40px;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.completed-works-grid h3 {
+    margin: 0;
+}
+
+.completed-work-featured {
+    grid-row: span 2;
+}
+
+.completed-work-photo {
+    margin: 16px 0 0;
+}
+
+.completed-work-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+.completed-work-photo figcaption {
+    margin-top: 6px;
+    font-size: 12px;
+}
+
+.completed-work-photo a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
 /* О компании */
 
 .about {
@@ -227,6 +282,10 @@ a {
 
     .services-grid {
         grid-template-columns: 1fr;
+    }
+
+.completed-work-featured {
+        grid-row: auto;
     }
 
     .hero {
