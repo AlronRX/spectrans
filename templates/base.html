@@ -41,6 +41,7 @@
                 <a href="{% url 'equipment:catalog' %}"{% if current == 'equipment:catalog' %} aria-current="page"{% endif %}>Каталог</a>
                 <a href="{% url 'core:services' %}"{% if current == 'core:services' %} aria-current="page"{% endif %}>Услуги</a>
                 <a href="{% url 'core:about' %}"{% if current == 'core:about' %} aria-current="page"{% endif %}>О компании</a>
+                <a href="{% url 'portfolio:completed_works' %}"{% if current == 'portfolio:completed_works' %} aria-current="page"{% endif %}>Выполненные работы</a>
                 <a href="{% url 'core:contacts' %}"{% if current == 'core:contacts' %} aria-current="page"{% endif %}>Контакты</a>
                 <a href="{% url 'order_form' %}" class="button nav-order"{% if current == 'order_form' %} aria-current="page"{% endif %}>Оставить заявку</a>
                 {% endwith %}

@@ -465,6 +465,10 @@ button {
     margin-bottom: clamp(22px, 3vw, 32px);
 }
 
+.home-works .home-section-heading {
+    margin-bottom: 0;
+}
+
 .home-service-grid,
 .home-fleet-grid,
 .contact-layout {
@@ -717,17 +721,215 @@ button {
     background: var(--white);
 }
 
-.service-card img {
+.services-grid:not(.completed-works-grid) .service-card img {
     display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
     object-fit: cover;
 }
 
-.service-card h3,
-.service-card p {
+.services-grid:not(.completed-works-grid) .service-card :is(h3, p) {
     margin: 12px 18px;
 }
+
+/* Выполненные работы */
+
+.completed-works-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.completed-works-folder {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 14px;
+    background: #12345b;
+}
+
+.completed-works-folder:focus-visible {
+    outline: 2px solid var(--dark);
+    outline-offset: 3px;
+}
+
+.completed-works-folder-preview {
+    display: block;
+    align-self: center;
+    width: 100%;
+    height: auto;
+}
+
+.completed-works-folder-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 20px;
+    padding: clamp(24px, 3.5vw, 48px);
+    background: var(--surface);
+    color: var(--white);
+}
+
+.completed-works-folder-details .completed-work-company {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin: 0;
+}
+
+.completed-works-folder-details .completed-work-logo {
+    height: 56px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--white);
+}
+
+.completed-works-project-list {
+    margin: 0;
+    padding-left: 20px;
+    color: #e0e5ed;
+}
+
+.completed-works-project-list li + li {
+    margin-top: 4px;
+}
+
+.completed-works-project-list li::marker {
+    color: var(--accent);
+}
+
+.completed-works-folder-action {
+    margin: 0;
+    padding: 10px 16px;
+    border-radius: 6px;
+    background: var(--accent);
+    color: var(--dark);
+    font-weight: 700;
+}
+
+.completed-works-folder-action::after {
+    content: " →";
+}
+
+.completed-works-company-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    min-height: 0;
+    padding: 22px 24px;
+}
+
+.completed-works-company-card .completed-work-company,
+.completed-works-company-card p {
+    margin: 0;
+}
+
+.completed-works-other {
+    margin: 24px 0 0;
+}
+
+@media (max-width: 900px) {
+    .completed-works-folder {
+        grid-template-columns: 1fr;
+    }
+}
+
+.completed-work-company {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin-bottom: 10px;
+}
+
+.completed-work-logo {
+    display: block;
+    width: auto;
+    height: 40px;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.completed-works-page h1 {
+    font-size: clamp(32px, 4.3vw, 52px);
+    line-height: 1.2;
+    margin: 0 0 32px;
+}
+
+.completed-works-company-heading {
+    margin-bottom: 32px;
+}
+
+.completed-works-company-heading h1 {
+    margin: 0;
+}
+
+.completed-works-grid h2 {
+    font-size: 20px;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.completed-works-grid .completed-works-folder h2 {
+    font-size: clamp(24px, 2.8vw, 36px);
+    line-height: 1.18;
+}
+
+.completed-works-actions {
+    margin-top: 24px;
+}
+
+.completed-work-featured {
+    grid-column: 1 / -1;
+}
+
+.completed-work-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 16px;
+}
+
+.completed-work-photo {
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid #e1e4e8;
+    border-radius: 10px;
+    background: var(--background);
+}
+
+.completed-work-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.completed-work-photo figcaption {
+    padding: 10px 12px;
+    font-size: 13px;
+}
+
+.completed-work-photo a,
+.completed-works-back,
+.completed-work-source {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.completed-works-grid .service-card:not(.completed-works-folder, .completed-works-company-card) {
+    padding: 24px;
+}
+
+@media (max-width: 768px) {
+    .completed-works-grid,
+    .completed-work-gallery {
+        grid-template-columns: 1fr;
+    }
+}
+
 
 .footer {
     background: var(--dark);
@@ -759,7 +961,21 @@ button {
     gap: 8px 24px;
 }
 
-@media (max-width: 1050px) {
+@media (1100px < width <= 1240px) {
+    .header-inner {
+        gap: 12px;
+    }
+
+    .logo img {
+        width: 160px;
+    }
+
+    .navigation {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 1100px) {
     .header-inner {
         min-height: 68px;
     }
@@ -923,7 +1139,7 @@ button {
     }
 }
 
-@media (width > 1050px) and (prefers-reduced-motion: no-preference) {
+@media (width > 1100px) and (prefers-reduced-motion: no-preference) {
     .navigation > a {
         animation: appear 0.42s var(--ease-out) 0.06s backwards;
     }
@@ -937,7 +1153,7 @@ button {
     }
 }
 
-@media (max-width: 1050px) and (prefers-reduced-motion: no-preference) {
+@media (max-width: 1100px) and (prefers-reduced-motion: no-preference) {
     .navigation {
         transform: translateY(-7px);
         opacity: 0;
