@@ -309,3 +309,26 @@ a {
     background: var(--accent);
     color: var(--dark);
 }
+
+
+.logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    background: #ffffff;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+.logo img {
+    display: block;
+    width: 200px;
+    height: auto;
+    object-fit: contain;
+}
+
+@media (max-width: 768px) {
+    .logo img {
+        width: 160px;
+    }
+}

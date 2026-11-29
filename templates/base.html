@@ -14,9 +14,10 @@
     <header class="header">
         <div class="container header-inner">
 
-            <a href="{% url 'core:home' %}" class="logo">
-                СПЕЦ<span>ТРАНС</span>
-            </a>
+           <a href="{% url 'core:home' %}" class="logo">
+                <img src="{% static 'images/brand/logo-v1.png' %}"
+                     alt="СПЕЦТРАНС">
+           </a>
 
             <nav class="navigation">
                 <a href="{% url 'core:home' %}">Главная</a>
