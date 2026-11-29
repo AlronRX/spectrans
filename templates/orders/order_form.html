@@ -6,10 +6,10 @@
 <style>
     /* Общий контейнер с плавным появлением */
     .order-container {
-        max-width: 700px;
+        max-width: 850px; /* Увеличили ширину для двух колонок */
         margin: 60px auto;
         padding: 40px;
-        background: rgba(30, 30, 30, 0.95); /* Тёмный фон */
+        background: rgba(30, 30, 30, 0.95);
         border: 1px solid #333;
         border-radius: 15px;
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
@@ -36,13 +36,27 @@
     }
 
     .order-title span {
-        color: #ffc107; /* Желтый акцент */
+        color: #ffc107;
+    }
+
+    /* --- НОВАЯ СЕТКА ДЛЯ ФОРМЫ --- */
+    form {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* Две равные колонки */
+        gap: 20px; /* Расстояние между полями */
     }
 
     /* Стили для полей */
     .form-group {
-        margin-bottom: 25px;
+        margin-bottom: 0; /* Убрали старый отступ, так как работает gap */
         position: relative;
+    }
+
+    /* Поля, которые должны занимать всю ширину (2 колонки) */
+    .form-group:has(textarea), /* Поля "Цель" и "Комментарий" */
+    .checkbox-group,           /* Чекбокс согласия */
+    .btn-submit {              /* Кнопка */
+        grid-column: span 2;
     }
 
     .form-group label {
@@ -69,6 +83,12 @@
         transition: all 0.3s ease;
     }
 
+    /* Делаем иконку календаря белой для темной темы */
+    input[type="date"]::-webkit-calendar-picker-indicator {
+        filter: invert(1);
+        cursor: pointer;
+    }
+
     /* Эффект при наведении и фокусе на поле */
     .form-group input:hover, 
     .form-group select:hover, 
@@ -85,7 +105,6 @@
         background-color: #333;
     }
 
-    /* Меняем цвет текста в поле, когда в него вводят данные */
     .form-group input:focus + label,
     .form-group select:focus + label,
     .form-group textarea:focus + label {
@@ -104,7 +123,7 @@
         width: 20px;
         height: 20px;
         margin-top: 3px;
-        accent-color: #ffc107; /* Цвет галочки */
+        accent-color: #ffc107;
         cursor: pointer;
     }
 
@@ -120,7 +139,7 @@
         display: block;
         width: 100%;
         padding: 18px;
-        margin-top: 30px;
+        margin-top: 10px; /* Уменьшили, так как есть gap */
         background-color: #ffc107;
         color: #111;
         border: none;
@@ -136,12 +155,12 @@
 
     .btn-submit:hover {
         background-color: #e0a800;
-        transform: translateY(-3px); /* Кнопка приподнимается */
+        transform: translateY(-3px);
         box-shadow: 0 8px 20px rgba(255, 193, 7, 0.4);
     }
 
     .btn-submit:active {
-        transform: translateY(1px); /* Эффект нажатия */
+        transform: translateY(1px);
         box-shadow: 0 4px 10px rgba(255, 193, 7, 0.3);
     }
 
@@ -153,13 +172,13 @@
         margin: 5px 0 0 0;
         font-size: 0.85rem;
     }
-        /* Красим выпадающий список при клике */
+
     .form-group select option {
         background-color: #2a2a2a;
         color: #fff;
         padding: 10px;
     }
-        /* Убираем белый фон автозаполнения браузера */
+
     input:-webkit-autofill,
     input:-webkit-autofill:hover, 
     input:-webkit-autofill:focus, 
@@ -167,6 +186,13 @@
         -webkit-box-shadow: 0 0 0 30px #2a2a2a inset !important;
         -webkit-text-fill-color: white !important;
         transition: background-color 5000s ease-in-out 0s;
+    }
+
+    /* --- АДАПТИВНОСТЬ ДЛЯ ТЕЛЕФОНОВ --- */
+    @media (max-width: 768px) {
+        form {
+            grid-template-columns: 1fr; /* Одна колонка */
+        }
     }
 </style>
 
@@ -209,4 +235,17 @@
         </button>
     </form>
 </div>
+
+<!-- Скрипт маски телефона -->
+<script src="https://unpkg.com/imask"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const phoneInput = document.getElementById('id_phone');
+        if (phoneInput) {
+            IMask(phoneInput, {
+                mask: '+{7} (000) 000-00-00'
+            });
+        }
+    });
+</script>
 {% endblock %}
