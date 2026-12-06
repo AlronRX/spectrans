@@ -378,6 +378,15 @@
         <h2 class="order-title">Оставить <span>заявку</span></h2>
         <p class="order-subtitle">Заполните форму, и мы свяжемся с вами в течение 15 минут</p>
         
+        <!-- БЛОК ДЛЯ СООБЩЕНИЯ ОБ УСПЕХЕ (ДОБАВЛЕНО) -->
+        {% if messages %}
+            {% for message in messages %}
+                <div style="background: rgba(40, 167, 69, 0.2); border: 1px solid #28a745; color: #28a745; padding: 15px; border-radius: 10px; margin-bottom: 25px; text-align: center; font-weight: bold;">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+        
         <form method="post">
             {% csrf_token %}
             
