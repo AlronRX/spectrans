@@ -1,4 +1,5 @@
 const slides = document.querySelectorAll(".hero-slide");
+const indicators = document.querySelectorAll(".slide-indicator"); // НОВОЕ: Точки-индикаторы
 const prevButton = document.getElementById("prev-slide");
 const nextButton = document.getElementById("next-slide");
 const pauseButton = document.getElementById("pause-slider");
@@ -12,16 +13,28 @@ if (slides.length > 0 && prevButton && nextButton && pauseButton && counter) {
     let timer = null;
 
     function showSlide(index) {
+        // Убираем активный класс у текущего слайда и текущей точки
         slides[currentSlide].classList.remove("active");
+        if (indicators.length > 0) {
+            indicators[currentSlide].classList.remove("active");
+        }
 
+        // Вычисляем новый индекс
         currentSlide = (index + slides.length) % slides.length;
 
+        // Добавляем активный класс новому слайду и новой точке
         slides[currentSlide].classList.add("active");
+        if (indicators.length > 0) {
+            indicators[currentSlide].classList.add("active");
+        }
 
+        // Обновляем счетчик
         counter.textContent =
             String(currentSlide + 1).padStart(2, "0") +
             " / " +
             String(slides.length).padStart(2, "0");
+
+        // Обновляем подпись
         if (caption) {
             caption.textContent = slides[currentSlide].dataset.caption;
         }
@@ -36,6 +49,19 @@ if (slides.length > 0 && prevButton && nextButton && pauseButton && counter) {
         showSlide(currentSlide - 1);
         if (timer !== null) startSlider();
     });
+
+    // НОВОЕ: Обработка кликов по точкам-индикаторам
+    if (indicators.length > 0) {
+        indicators.forEach(function(dot) {
+            dot.addEventListener("click", function () {
+                // Берем индекс из атрибута data-slide-to
+                const targetIndex = parseInt(this.getAttribute("data-slide-to"));
+                showSlide(targetIndex);
+                // Перезапускаем таймер, если он работает
+                if (timer !== null) startSlider();
+            });
+        });
+    }
 
     function startSlider() {
         clearInterval(timer);
