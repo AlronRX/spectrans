@@ -1,39 +1,87 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Услуги — СПЕЦТРАНС{% endblock %}
 
 {% block content %}
-<section class="section">
+<section class="section" aria-labelledby="services-title">
     <div class="container">
-        <h1>Услуги</h1>
-        <p class="page-lead">Выполняем работы со спецтехникой в Якутске и по Республике Саха (Якутия).</p>
-        <div class="services-list">
-            <article>
-                <h2>Погрузочно-разгрузочные работы</h2>
-                <p>Погрузка и разгрузка материалов на строительных и производственных площадках.</p>
-            </article>
-            <article>
-                <h2>Земляные работы</h2>
-                <p>Разработка грунта и планировка площадок под строительные работы.</p>
-            </article>
-            <article>
-                <h2>Перевозка спецтехники</h2>
-                <p>Доставка машин на объект и перевозка техники между площадками.</p>
-            </article>
-            <article>
-                <h2>Уборка снега</h2>
-                <p>Расчистка площадок и подъездных путей.</p>
-            </article>
-            <article>
-                <h2>Вывоз строительного мусора</h2>
-                <p>Вывоз отходов со строительных и ремонтных площадок.</p>
-            </article>
-            <article>
-                <h2>Перевозка песка и грунта</h2>
-                <p>Доставка сыпучих материалов на объект и перевозка грунта.</p>
-            </article>
+        <div class="services-intro">
+            <div class="services-intro-copy">
+                <h1 id="services-title">Услуги спецтехники</h1>
+                <p>Работаем в Якутске и по Республике Саха (Якутия).</p>
+                <nav class="services-jump" aria-label="Группы услуг">
+                    <a href="#services-on-site">Работы на площадке <span aria-hidden="true">↓</span></a>
+                    <a href="#services-transport">Перевозка и вывоз <span aria-hidden="true">↓</span></a>
+                </nav>
+            </div>
+            <div class="services-intro-media">
+                <img src="{% static 'images/services/services-intro.webp' %}"
+                     alt="Экскаватор и самосвал на строительной площадке" fetchpriority="high" decoding="async">
+            </div>
         </div>
-        <a href="{% url 'order_form' %}" class="button">Оставить заявку</a>
+        <section class="services-group" aria-labelledby="services-on-site">
+            <h2 class="services-group-title" id="services-on-site">Работы на площадке</h2>
+            <div class="services-grid services-list">
+                <article class="service-card" data-reveal>
+                    <img class="services-photo" src="{% static 'images/services/material-loading.webp' %}"
+                         alt="Экскаватор загружает грунт в кузов самосвала" loading="lazy" decoding="async">
+                    <div class="services-card-copy">
+                        <h3>Погрузочно-разгрузочные работы</h3>
+                        <p>Грузим и выгружаем материалы на строительных и производственных площадках.</p>
+                    </div>
+                </article>
+                <article class="service-card" data-reveal>
+                    <img class="services-photo services-photo--shade" src="{% static 'images/services/earthworks.webp' %}"
+                         alt="Два экскаватора разрабатывают грунт у дороги" loading="lazy" decoding="async">
+                    <div class="services-card-copy">
+                        <h3>Земляные работы</h3>
+                        <p>Разрабатываем грунт и выравниваем площадки перед строительством.</p>
+                    </div>
+                </article>
+                <article class="service-card" data-reveal>
+                    <img class="services-photo services-photo--snow" src="{% static 'images/services/snow-removal.webp' %}"
+                         alt="Фронтальный погрузчик расчищает заснеженную дорогу" loading="lazy" decoding="async">
+                    <div class="services-card-copy">
+                        <h3>Уборка снега</h3>
+                        <p>Расчищаем площадки и подъездные пути, чтобы восстановить проезд.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <section class="services-group" aria-labelledby="services-transport">
+            <h2 class="services-group-title" id="services-transport">Перевозка и вывоз</h2>
+            <div class="services-grid services-list">
+                <article class="service-card" data-reveal>
+                    <img class="services-photo" src="{% static 'images/services/equipment-transport.webp' %}"
+                         alt="Экскаватор и каток на платформе грузового прицепа" loading="lazy" decoding="async">
+                    <div class="services-card-copy">
+                        <h3>Перевозка спецтехники</h3>
+                        <p>Доставляем машины на объект и перевозим их между площадками.</p>
+                    </div>
+                </article>
+                <article class="service-card" data-reveal>
+                    <img class="services-photo" src="{% static 'images/services/debris-removal.webp' %}"
+                         alt="Фронтальный погрузчик загружает обломки в самосвал" loading="lazy" decoding="async">
+                    <div class="services-card-copy">
+                        <h3>Вывоз строительного мусора</h3>
+                        <p>Забираем и вывозим отходы со строительных и ремонтных площадок.</p>
+                    </div>
+                </article>
+                <article class="service-card" data-reveal>
+                    <img class="services-photo services-photo--shade" src="{% static 'images/services/sand-transport.webp' %}"
+                         alt="Красный самосвал привёз песок на площадку" loading="lazy" decoding="async">
+                    <div class="services-card-copy">
+                        <h3>Перевозка песка и грунта</h3>
+                        <p>Доставляем сыпучие материалы на объект и перевозим грунт.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <div class="services-request">
+            <p>Укажите, какие работы нужны и где находится объект.</p>
+            <a href="{% url 'order_form' %}" class="button">Оставить заявку</a>
+        </div>
     </div>
 </section>
 {% endblock %}

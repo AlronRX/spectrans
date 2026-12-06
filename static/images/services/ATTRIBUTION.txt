@@ -1,0 +1,30 @@
+The images illustrate the types of services shown on the page. They were resized
+and converted to WebP. The licenses below apply to the respective images.
+
+services-intro.webp — Randy C. Murray (Fort Stewart Public Affairs)
+https://commons.wikimedia.org/wiki/File:Fort_Stewart-Hunter_Army_Airfield_construction.jpg
+Public domain in the United States — U.S. Army photograph.
+
+material-loading.webp — Oregon Department of Transportation
+https://commons.wikimedia.org/wiki/File:Dump_truck_loading_(14250405401).jpg
+CC BY 2.0 — https://creativecommons.org/licenses/by/2.0/
+
+earthworks.webp — NCDOTcommunications
+https://commons.wikimedia.org/wiki/File:Excavator_digging_trench.jpg
+CC BY 2.0 — https://creativecommons.org/licenses/by/2.0/
+
+equipment-transport.webp — JIP
+https://commons.wikimedia.org/wiki/File:Excavator_and_road_roller_on_truck.jpg
+CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/
+
+snow-removal.webp — NPS / Jacob W. Frank
+https://commons.wikimedia.org/wiki/File:Clearing_snow_away_in_Mammoth_with_a_front-end_loader_(f4b638eb-d88c-49ad-9155-1360e4474957).jpg
+Public domain in the United States — U.S. National Park Service photograph.
+
+debris-removal.webp — CapeHatterasNPS
+https://commons.wikimedia.org/wiki/File:Front-end_loader_empties_debris_into_dump_truck._-_52749508246.jpg
+Public domain in the United States — U.S. National Park Service photograph.
+
+sand-transport.webp — A Tipper Lorry by Wilson Adams
+https://commons.wikimedia.org/wiki/File:A_Tipper_Lorry_-_geograph.org.uk_-_358294.jpg
+CC BY-SA 2.0 — https://creativecommons.org/licenses/by-sa/2.0/
