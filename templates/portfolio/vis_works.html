@@ -45,19 +45,41 @@
                 </div>
             </article>
 
-            <article class="service-card">
-                <h2>Государственная филармония Республики Саха (Якутия)</h2>
-                <p><a class="completed-work-source" href="https://vis.ru/projects/gosudarstvennaya-filarmoniya-i-arkticheskiy-tsentr-eposa-i-iskusstv/">Фото филармонии на сайте ВИС</a></p>
+            <article class="service-card completed-work-project">
+                <figure class="completed-work-photo">
+                    <img
+                        src="{% static 'images/completed-works/yakutsk-philharmonic.webp' %}"
+                        alt="Иллюстрация круглого здания филармонии на берегу озера Сайсары"
+                        width="1536"
+                        height="1024"
+                        loading="lazy"
+                        decoding="async"
+                    >
+                    <figcaption>Иллюстрация проекта · сгенерировано ИИ</figcaption>
+                </figure>
+                <div class="completed-work-project-body">
+                    <h2>Государственная филармония Республики Саха (Якутия)</h2>
+                    <a class="completed-work-source" href="https://vis.ru/projects/gosudarstvennaya-filarmoniya-i-arkticheskiy-tsentr-eposa-i-iskusstv/">Фото филармонии на сайте ВИС</a>
+                </div>
             </article>
 
-            <article class="service-card">
-                <h2>SMART-поликлиника в Якутске</h2>
-                <p><a class="completed-work-source" href="https://vis.ru/projects/smart-poliklinika-g-yakutsk/">Фото поликлиники на сайте ВИС</a></p>
+            <article class="service-card completed-work-project">
+                <figure class="completed-work-photo">
+                    <img
+                        src="{% static 'images/completed-works/yakutsk-smart-clinic.webp' %}"
+                        alt="Иллюстрация SMART-поликлиники с бирюзовыми панелями и красным козырьком"
+                        width="1536"
+                        height="1024"
+                        loading="lazy"
+                        decoding="async"
+                    >
+                    <figcaption>Иллюстрация проекта · сгенерировано ИИ</figcaption>
+                </figure>
+                <div class="completed-work-project-body">
+                    <h2>SMART-поликлиника в Якутске</h2>
+                    <a class="completed-work-source" href="https://vis.ru/projects/smart-poliklinika-g-yakutsk/">Фото поликлиники на сайте ВИС</a>
+                </div>
             </article>
-        </div>
-
-        <div class="completed-works-actions">
-            <a class="button" href="{% url 'order_form' %}">Оформить заявку</a>
         </div>
     </div>
 </section>
