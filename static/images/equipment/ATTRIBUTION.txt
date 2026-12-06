@@ -1,0 +1,29 @@
+Wikimedia Commons photographs used in the equipment catalog were resized and
+converted to WebP. The original licenses apply to the corresponding files.
+
+shaanxi-dump-truck.webp — Retired electrician
+https://commons.wikimedia.org/wiki/File:Moscow,_Shacman_375_moving_snow,_Feb_2026_02.jpg
+CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+
+xcmg-wheel-loader.webp — Horacio Cambeiro
+https://commons.wikimedia.org/wiki/File:Cargadora_frontal_XCMG_ZL30G_de_la_Municipalidad_de_Ruiz_de_Montoya.jpg
+CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+
+doosan-wheeled-excavator.webp — Kai Eerikäinen
+https://commons.wikimedia.org/wiki/File:20200517_Doosan_DX_140W.jpg
+CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+
+doosan-dx300.webp — Alexandre Prevot
+https://commons.wikimedia.org/wiki/File:Doosan_DX300LC.jpg
+CC BY-SA 2.0 — https://creativecommons.org/licenses/by-sa/2.0/
+
+concrete-mixer-truck.webp — Huangdan2060
+https://commons.wikimedia.org/wiki/File:Zoomlion_M3000S_Concrete_Mixer_Truck_20210522.jpg
+CC BY 3.0 — https://creativecommons.org/licenses/by/3.0/
+
+road-roller.webp — Blue Elf
+https://commons.wikimedia.org/wiki/File:Bomag_BW_213_D_Sortland.jpg
+CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/
+
+shanbo-wheel-loader.webp — Shanbo LW30 product image, converted to WebP
+https://www.shanbodozer.com/lw30-loader
