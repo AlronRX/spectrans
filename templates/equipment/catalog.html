@@ -1,42 +1,29 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}
-Каталог спецтехники — СПЕЦТРАНС
-{% endblock %}
+{% block title %}Каталог спецтехники — СПЕЦТРАНС{% endblock %}
 
 {% block content %}
-
-<section class="section">
+<section class="section" aria-labelledby="equipment-title">
     <div class="container">
-
         <span class="section-label">НАШ АВТОПАРК</span>
+        <h1 id="equipment-title">Каталог спецтехники</h1>
 
-        <h1>Каталог спецтехники</h1>
-
-        <p>Выберите технику для выполнения ваших задач.</p>
-
-        <div class="services-grid">
-
-            <article class="service-card">
-                <img src="{% static 'images/hero/shacman.png' %}"
-                     alt="Самосвал SHACMAN" width="100%">
-
-                <h3>SHACMAN X3000</h3>
-                <p>Самосвал</p>
-            </article>
-
-            <article class="service-card">
-                <img src="{% static 'images/hero/zoomlion.png' %}"
-                     alt="Бульдозер ZOOMLION" width="100%">
-
-                <h3>ZOOMLION ZD220-3</h3>
-                <p>Бульдозер</p>
-            </article>
-
+        <div class="services-grid equipment-grid">
+            {% for machine in fleet %}
+                <article class="service-card">
+                    <img class="equipment-card-photo{% if machine.photo_tone %} equipment-card-photo--{{ machine.photo_tone }}{% endif %}"
+                         src="{% static machine.image %}"
+                         alt="{{ machine.alt }}" loading="lazy" decoding="async">
+                    <div class="equipment-card-info">
+                        <h2 class="equipment-card-title">{{ machine.name }}</h2>
+                        {% if machine.capacity %}
+                            <span class="equipment-card-capacity">{{ machine.capacity }}</span>
+                        {% endif %}
+                    </div>
+                </article>
+            {% endfor %}
         </div>
-
     </div>
 </section>
-
 {% endblock %}

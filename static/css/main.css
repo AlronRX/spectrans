@@ -717,15 +717,52 @@ button {
     background: var(--white);
 }
 
-.services-grid:not(.completed-works-grid) .service-card img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
+.equipment-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
 }
 
-.services-grid:not(.completed-works-grid) .service-card :is(h3, p) {
-    margin: 12px 18px;
+.equipment-card-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    background: var(--background);
+    filter: brightness(1.03) contrast(1.05) saturate(1.26);
+}
+
+.equipment-card-photo--shade {
+    filter: brightness(1.14) contrast(1.02) saturate(1.24);
+}
+
+.equipment-card-photo--reference {
+    filter: none;
+}
+
+.equipment-card-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 12px;
+    min-height: 72px;
+    padding: 16px 18px;
+    border-top: 1px solid var(--line);
+}
+
+.equipment-card-title {
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.35;
+}
+
+.equipment-card-capacity {
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--accent) 25%, var(--white));
+    color: var(--dark);
+    font-size: 0.875rem;
+    font-weight: 700;
+    white-space: nowrap;
 }
 
 /* Выполненные работы */
