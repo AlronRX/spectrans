@@ -12,9 +12,25 @@
         <div class="services-grid equipment-grid">
             {% for machine in fleet %}
                 <article class="service-card">
-                    <img class="equipment-card-photo{% if machine.photo_tone %} equipment-card-photo--{{ machine.photo_tone }}{% endif %}"
-                         src="{% static machine.image %}"
-                         alt="{{ machine.alt }}" loading="lazy" decoding="async">
+                    
+                                        {% if machine.static_image %}
+                        <!-- Сначала проверяем старую картинку, так как она точно есть -->
+                        <img class="equipment-card-photo{% if machine.photo_tone %} equipment-card-photo--{{ machine.photo_tone }}{% endif %}"
+                             src="/static/{{ machine.static_image }}"
+                             alt="{{ machine.alt }}" loading="lazy" decoding="async">
+                             
+                    {% elif machine.image %}
+                        <!-- Если старой нет, берем загруженную через админку -->
+                        <img class="equipment-card-photo{% if machine.photo_tone %} equipment-card-photo--{{ machine.photo_tone }}{% endif %}"
+                             src="{{ machine.image.url }}"
+                             alt="{{ machine.alt }}" loading="lazy" decoding="async">
+                             
+                    {% else %}
+                        <div class="equipment-card-photo" style="background: #e0e0e0; display: flex; align-items: center; justify-content: center; color: #666; font-weight: bold; min-height: 200px;">
+                            Нет фото
+                        </div>
+                    {% endif %}
+
                     <div class="equipment-card-info">
                         <h2 class="equipment-card-title">{{ machine.name }}</h2>
                         {% if machine.capacity %}
