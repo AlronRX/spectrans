@@ -30,22 +30,31 @@
             </a>
 
             <article class="service-card completed-works-company-card">
-                <div class="completed-work-company">
-                    <img class="completed-work-logo" src="{% static 'images/completed-works/siboil.png' %}" alt="" width="240" height="240" loading="lazy">
+                <div class="completed-works-company-header">
+                    <div class="completed-works-company-logo">
+                        <img class="completed-work-logo" src="{% static 'images/completed-works/siboil.png' %}" alt="" width="240" height="240" loading="lazy">
+                    </div>
                     <h2>ООО «СибОйл»</h2>
                 </div>
-                <p>Заправочные станции в Якутске</p>
+                <div class="completed-works-company-description">
+                    <p><strong>Сеть АЗС и поставки топлива</strong></p>
+                    <p>Компания продаёт топливо оптом и в розницу.</p>
+                </div>
             </article>
 
             <article class="service-card completed-works-company-card">
-                <div class="completed-work-company">
-                    <img class="completed-work-logo" src="{% static 'images/completed-works/yakutcement.png' %}" alt="" width="385" height="108" loading="lazy">
+                <div class="completed-works-company-header">
+                    <div class="completed-works-company-logo">
+                        <img class="completed-work-logo" src="{% static 'images/completed-works/yakutcement.png' %}" alt="" width="385" height="108" loading="lazy">
+                    </div>
                     <h2>АО «Якутцемент»</h2>
+                </div>
+                <div class="completed-works-company-description">
+                    <p><strong>Производство цемента и щебня</strong></p>
+                    <p>Завод выпускает стройматериалы в посёлке Мохсоголлох.</p>
                 </div>
             </article>
         </div>
-
-        <p class="completed-works-other">Иные строительно-производственные компании</p>
     </div>
 </section>
 {% endblock %}
