@@ -14,7 +14,39 @@
         background-color: #f7f8fa; 
     }
 
-    /* --- СЛАЙДЕР --- */
+    /* --- СЛАЙДЕР С НЕЖНЫМ РАЗМЫТИЕМ КРАЕВ --- */
+    .hero {
+        position: relative;
+        padding-bottom: 40px; 
+    }
+
+    .hero::after {
+        content: "";
+        position: absolute;
+        bottom: -1px; 
+        left: 0;
+        width: 100%;
+        height: 250px;
+        background: linear-gradient(
+            to bottom, 
+            rgba(247, 248, 250, 0) 0%, 
+            rgba(247, 248, 250, 0.4) 30%, 
+            rgba(247, 248, 250, 0.8) 60%, 
+            #f7f8fa 100%
+        );
+        pointer-events: none; 
+        z-index: 5;
+    }
+
+    .hero-slides {
+        box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.4); 
+    }
+
+    .hero-inner {
+        position: relative;
+        z-index: 10;
+    }
+
     .slide-shaanxi { --hero-photo: url("{% static 'images/equipment/shaanxi-dump-truck.webp' %}"); }
     .slide-dosan { --hero-photo: url("{% static 'images/equipment/doosan-dx300.webp' %}"); }
     .slide-xcmg { --hero-photo: url("{% static 'images/equipment/xcmg-wheel-loader.webp' %}"); }
@@ -34,8 +66,8 @@
         transform: translateX(-50%);
         display: flex;
         gap: 12px;
-        z-index: 10;
-        background: rgba(0, 0, 0, 0.4);
+        z-index: 15; 
+        background: rgba(0, 0, 0, 0.6); /* Сделали темнее */
         padding: 8px 16px;
         border-radius: 20px;
         backdrop-filter: blur(5px);
@@ -54,14 +86,69 @@
         box-shadow: 0 0 12px #ffc107;
     }
 
+    /* --- НИЖНЯЯ ПАНЕЛЬ СЛАЙДЕРА (ЧЕРНЫЙ ЦВЕТ) --- */
+    .hero-footer {
+        background: rgba(17, 17, 17, 0.85); /* Темный фон */
+        backdrop-filter: blur(12px); /* Эффект стекла */
+        -webkit-backdrop-filter: blur(12px);
+        border-radius: 16px;
+        padding: 15px 25px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        margin-top: 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #fff;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .hero-footer p {
+        color: #fff;
+        font-weight: 500;
+        margin: 0;
+        font-size: 1rem;
+    }
+
+    /* Делаем элементы управления белыми для контраста */
+    .slider-controls {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .slider-controls button {
+        background: transparent;
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 8px;
+        padding: 8px 16px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 0.95rem;
+    }
+
+    .slider-controls button:hover {
+        background: #ffc107;
+        color: #000;
+        border-color: #ffc107;
+    }
+
+    .slider-controls span {
+        color: #fff;
+        font-weight: bold;
+        font-size: 0.95rem;
+    }
+
     /* --- БЛОК О КОМПАНИИ --- */
     .overview-inner {
         background: #fff;
         padding: 50px;
         border-radius: 24px;
         box-shadow: 0 15px 40px rgba(0,0,0,0.04);
-        margin-top: 60px; 
+        margin-top: 20px; 
         margin-bottom: 60px; 
+        position: relative;
+        z-index: 10;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -69,35 +156,61 @@
         flex-wrap: wrap;
         border: none !important;
     }
+    
     .overview-stats {
         display: flex;
         gap: 20px;
         flex-wrap: wrap;
     }
+
     .overview-stats > div {
         background: #fff;
-        padding: 25px 35px;
-        border-radius: 12px;
-        border: none !important;
-        box-shadow: 0 0 0 1px #eaeaea, inset 0 4px 0 0 #ffc107; 
+        padding: 30px 40px;
+        border-radius: 16px;
+        border: 1px solid #f0f0f0;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.04);
         min-width: 160px;
         text-align: center;
+        position: relative;
+        margin-top: 10px; 
+        transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
     }
+
+    .overview-stats > div:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(255, 193, 7, 0.15);
+        border-color: #ffc107;
+    }
+
+    .overview-stats > div::before {
+        content: "";
+        position: absolute;
+        top: -4px; 
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 6px; 
+        background-color: #ffc107;
+        border-radius: 10px; 
+        box-shadow: 0 2px 5px rgba(255, 193, 7, 0.3); 
+    }
+
     .overview-stats dd {
         font-size: 2.8rem;
         font-weight: 900;
         color: #111;
         margin: 0;
         line-height: 1;
-        margin-bottom: 5px;
+        margin-bottom: 8px;
     }
+    
     .overview-stats dt {
         color: #666;
         font-weight: 500;
         font-size: 0.95rem;
     }
 
-    /* --- БЛОК УСЛУГ (КАРТОЧКИ) --- */
+    /* --- БЛОК УСЛУГ --- */
     .home-services {
         border-top: none !important;
         border-bottom: none !important;
@@ -119,13 +232,10 @@
         border: none !important; 
         box-shadow: 0 0 0 1px #eaeaea, 0 10px 30px rgba(0,0,0,0.03);
         transition: all 0.3s ease;
-        
-        /* ЦЕНТРИРУЕМ ВСЕ ЭЛЕМЕНТЫ ВНУТРИ КАРТОЧКИ */
         display: flex;
         flex-direction: column; 
-        align-items: center; /* Выравнивание по центру по горизонтали */
-        text-align: center; /* Текст по центру */
-        
+        align-items: center; 
+        text-align: center; 
         height: 100%;
         box-sizing: border-box;
     }
@@ -154,13 +264,12 @@
         font-weight: 800;
     }
     
-    /* СПИСОК: Центрируем блок целиком, но текст оставляем слева */
     .service-card ul {
         list-style: none;
         padding: 0;
         margin: 0;
-        width: fit-content; /* Ширина ровно по размеру текста */
-        text-align: left; /* Текст и галочки выровнены влево */
+        width: fit-content; 
+        text-align: left; 
     }
     
     .service-card ul li {
@@ -212,19 +321,40 @@
         color: #fff;
     }
 
-    /* --- БЛОК КОНТАКТОВ --- */
+    /* --- БЛОК КОНТАКТОВ (НЕЖНЫЙ ПЕРЕХОД) --- */
     .home-contacts {
         background: #111 url('{% static "images/hero/zoomlion.png" %}') center/cover no-repeat;
         position: relative;
-        padding: 100px 0;
+        padding: 220px 0 100px;
         margin-top: 60px;
     }
+    
     .home-contacts::before {
         content: "";
         position: absolute;
         top: 0; left: 0; width: 100%; height: 100%;
         background: rgba(17, 17, 17, 0.85);
+        z-index: 0;
     }
+
+    .home-contacts::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 250px;
+        background: linear-gradient(
+            to bottom, 
+            #f7f8fa 0%, 
+            rgba(247, 248, 250, 0.9) 20%, 
+            rgba(247, 248, 250, 0.5) 50%, 
+            rgba(247, 248, 250, 0) 100%
+        );
+        z-index: 1;
+        pointer-events: none;
+    }
+
     .home-contacts .container {
         position: relative;
         z-index: 2;
@@ -245,9 +375,17 @@
     /* Адаптивность */
     @media (max-width: 992px) {
         .home-service-grid, .home-fleet-grid { grid-template-columns: 1fr; }
-        .overview-inner { flex-direction: column; padding: 30px; text-align: center; }
+        .overview-inner { flex-direction: column; padding: 30px; text-align: center; margin-top: 20px; }
         .overview-stats { justify-content: center; }
         .home-contacts .container { padding: 30px; }
+        .home-contacts { padding-top: 150px; }
+        
+        /* Фикс для мобилок */
+        .hero-footer {
+            flex-direction: column;
+            gap: 15px;
+            text-align: center;
+        }
     }
 </style>
 
@@ -279,6 +417,8 @@
                 <a href="#contacts" class="button button-outline">Связаться с нами</a>
             </div>
         </div>
+        
+        <!-- ТЕМНАЯ ПАНЕЛЬ УПРАВЛЕНИЯ -->
         <div class="hero-footer page-entry">
             <p id="slide-caption">Самосвал SHACMAN X3000</p>
             <div class="slider-controls" role="group" aria-label="Управление слайдером">
