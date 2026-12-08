@@ -14,202 +14,6 @@
         background-color: #f7f8fa; 
     }
 
-    /* --- СЛАЙДЕР С НЕЖНЫМ РАЗМЫТИЕМ КРАЕВ --- */
-    .hero {
-        position: relative;
-        padding-bottom: 40px; 
-    }
-
-    .hero::after {
-        content: "";
-        position: absolute;
-        bottom: -1px; 
-        left: 0;
-        width: 100%;
-        height: 250px;
-        background: linear-gradient(
-            to bottom, 
-            rgba(247, 248, 250, 0) 0%, 
-            rgba(247, 248, 250, 0.4) 30%, 
-            rgba(247, 248, 250, 0.8) 60%, 
-            #f7f8fa 100%
-        );
-        pointer-events: none; 
-        z-index: 5;
-    }
-
-    .hero-slides {
-        box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.4); 
-    }
-
-    .hero-inner {
-        position: relative;
-        z-index: 10;
-    }
-
-    .slide-shaanxi { --hero-photo: url("{% static 'images/equipment/shaanxi-dump-truck.webp' %}"); }
-    .slide-dosan { --hero-photo: url("{% static 'images/equipment/doosan-dx300.webp' %}"); }
-    .slide-xcmg { --hero-photo: url("{% static 'images/equipment/xcmg-wheel-loader.webp' %}"); }
-
-    .hero-slide.active {
-        animation: zoomEffect 8s ease-out forwards;
-    }
-    @keyframes zoomEffect {
-        from { transform: scale(1); }
-        to   { transform: scale(1.08); }
-    }
-
-    .hero-indicators {
-        position: absolute;
-        bottom: 30px;
-        left: 50%;
-        transform: translateX(-50%);
-        display: flex;
-        gap: 12px;
-        z-index: 15; 
-        background: rgba(0, 0, 0, 0.6); /* Сделали темнее */
-        padding: 8px 16px;
-        border-radius: 20px;
-        backdrop-filter: blur(5px);
-    }
-    .slide-indicator {
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.4);
-        cursor: pointer;
-        transition: all 0.3s ease;
-    }
-    .slide-indicator.active {
-        background: #ffc107;
-        transform: scale(1.3);
-        box-shadow: 0 0 12px #ffc107;
-    }
-
-    /* --- НИЖНЯЯ ПАНЕЛЬ СЛАЙДЕРА (ЧЕРНЫЙ ЦВЕТ) --- */
-    .hero-footer {
-        background: rgba(17, 17, 17, 0.85); /* Темный фон */
-        backdrop-filter: blur(12px); /* Эффект стекла */
-        -webkit-backdrop-filter: blur(12px);
-        border-radius: 16px;
-        padding: 15px 25px;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        margin-top: 30px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        color: #fff;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-    }
-
-    .hero-footer p {
-        color: #fff;
-        font-weight: 500;
-        margin: 0;
-        font-size: 1rem;
-    }
-
-    /* Делаем элементы управления белыми для контраста */
-    .slider-controls {
-        display: flex;
-        align-items: center;
-        gap: 15px;
-    }
-    
-    .slider-controls button {
-        background: transparent;
-        color: #fff;
-        border: 1px solid rgba(255, 255, 255, 0.3);
-        border-radius: 8px;
-        padding: 8px 16px;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        font-size: 0.95rem;
-    }
-
-    .slider-controls button:hover {
-        background: #ffc107;
-        color: #000;
-        border-color: #ffc107;
-    }
-
-    .slider-controls span {
-        color: #fff;
-        font-weight: bold;
-        font-size: 0.95rem;
-    }
-
-    /* --- БЛОК О КОМПАНИИ --- */
-    .overview-inner {
-        background: #fff;
-        padding: 50px;
-        border-radius: 24px;
-        box-shadow: 0 15px 40px rgba(0,0,0,0.04);
-        margin-top: 20px; 
-        margin-bottom: 60px; 
-        position: relative;
-        z-index: 10;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 40px;
-        flex-wrap: wrap;
-        border: none !important;
-    }
-    
-    .overview-stats {
-        display: flex;
-        gap: 20px;
-        flex-wrap: wrap;
-    }
-
-    .overview-stats > div {
-        background: #fff;
-        padding: 30px 40px;
-        border-radius: 16px;
-        border: 1px solid #f0f0f0;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.04);
-        min-width: 160px;
-        text-align: center;
-        position: relative;
-        margin-top: 10px; 
-        transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-    }
-
-    .overview-stats > div:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 15px 35px rgba(255, 193, 7, 0.15);
-        border-color: #ffc107;
-    }
-
-    .overview-stats > div::before {
-        content: "";
-        position: absolute;
-        top: -4px; 
-        left: 50%;
-        transform: translateX(-50%);
-        width: 60px;
-        height: 6px; 
-        background-color: #ffc107;
-        border-radius: 10px; 
-        box-shadow: 0 2px 5px rgba(255, 193, 7, 0.3); 
-    }
-
-    .overview-stats dd {
-        font-size: 2.8rem;
-        font-weight: 900;
-        color: #111;
-        margin: 0;
-        line-height: 1;
-        margin-bottom: 8px;
-    }
-    
-    .overview-stats dt {
-        color: #666;
-        font-weight: 500;
-        font-size: 0.95rem;
-    }
-
     /* --- БЛОК УСЛУГ --- */
     .home-services {
         border-top: none !important;
@@ -321,112 +125,31 @@
         color: #fff;
     }
 
-    /* --- БЛОК КОНТАКТОВ (НЕЖНЫЙ ПЕРЕХОД) --- */
-    .home-contacts {
-        background: #111 url('{% static "images/hero/zoomlion.png" %}') center/cover no-repeat;
-        position: relative;
-        padding: 220px 0 100px;
-        margin-top: 60px;
-    }
-    
-    .home-contacts::before {
-        content: "";
-        position: absolute;
-        top: 0; left: 0; width: 100%; height: 100%;
-        background: rgba(17, 17, 17, 0.85);
-        z-index: 0;
-    }
-
-    .home-contacts::after {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 250px;
-        background: linear-gradient(
-            to bottom, 
-            #f7f8fa 0%, 
-            rgba(247, 248, 250, 0.9) 20%, 
-            rgba(247, 248, 250, 0.5) 50%, 
-            rgba(247, 248, 250, 0) 100%
-        );
-        z-index: 1;
-        pointer-events: none;
-    }
-
-    .home-contacts .container {
-        position: relative;
-        z-index: 2;
-        background: rgba(255, 255, 255, 0.08);
-        backdrop-filter: blur(15px);
-        -webkit-backdrop-filter: blur(15px);
-        border: 1px solid rgba(255, 255, 255, 0.15);
-        border-radius: 24px;
-        padding: 50px;
-        box-shadow: 0 30px 60px rgba(0,0,0,0.3);
-    }
-    .home-contacts h2 {
-        color: #fff;
-        font-size: 2.5rem;
-        margin-bottom: 30px;
-    }
-
     /* Адаптивность */
     @media (max-width: 992px) {
         .home-service-grid, .home-fleet-grid { grid-template-columns: 1fr; }
-        .overview-inner { flex-direction: column; padding: 30px; text-align: center; margin-top: 20px; }
-        .overview-stats { justify-content: center; }
-        .home-contacts .container { padding: 30px; }
-        .home-contacts { padding-top: 150px; }
         
-        /* Фикс для мобилок */
-        .hero-footer {
-            flex-direction: column;
-            gap: 15px;
-            text-align: center;
-        }
     }
 </style>
 
 <!-- СЛАЙДЕР -->
 <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-slides" aria-hidden="true">
-        <div class="hero-slide slide-shacman active" data-caption="Самосвал SHACMAN X3000"></div>
-        <div class="hero-slide slide-zoomlion" data-caption="Бульдозер ZOOMLION ZD220-3"></div>
-        <div class="hero-slide slide-shaanxi" data-caption="Самосвал Shaanxi"></div>
-        <div class="hero-slide slide-dosan" data-caption="Гусеничный экскаватор Doosan DX300"></div>
-        <div class="hero-slide slide-xcmg" data-caption="Фронтальный погрузчик XCMG"></div>
-    </div>
-    
-    <div class="hero-indicators">
-        <span class="slide-indicator active" data-slide-to="0"></span>
-        <span class="slide-indicator" data-slide-to="1"></span>
-        <span class="slide-indicator" data-slide-to="2"></span>
-        <span class="slide-indicator" data-slide-to="3"></span>
-        <span class="slide-indicator" data-slide-to="4"></span>
-    </div>
-
     <div class="container hero-inner">
         <div class="hero-content page-entry">
-            <p class="eyebrow">Аренда техники и услуги</p>
-            <h1 id="hero-title">Спецтехника<br>в Якутии</h1>
-            <p class="hero-description">Самосвалы, бульдозеры и другая техника для строительства, земляных работ и перевозок.</p>
-            <div class="actions">
+            <h1 id="hero-title">Аренда<br>спецтехники<br><span>в Якутии</span></h1>
+            <p class="hero-description">Самосвалы, бульдозеры и экскаваторы для строительства, земляных работ и перевозок.</p>
+            <div class="hero-actions">
                 <a href="{% url 'equipment:catalog' %}" class="button">Каталог техники</a>
                 <a href="#contacts" class="button button-outline">Связаться с нами</a>
             </div>
         </div>
-        
-        <!-- ТЕМНАЯ ПАНЕЛЬ УПРАВЛЕНИЯ -->
-        <div class="hero-footer page-entry">
-            <p id="slide-caption">Самосвал SHACMAN X3000</p>
-            <div class="slider-controls" role="group" aria-label="Управление слайдером">
-                <button type="button" id="prev-slide" aria-label="Предыдущий слайд"><span class="slider-chevron" aria-hidden="true"></span></button>
-                <span id="slide-counter">01 / 05</span>
-                <button type="button" id="next-slide" aria-label="Следующий слайд"><span class="slider-chevron" aria-hidden="true"></span></button>
-                <button type="button" id="pause-slider">Пауза</button>
-            </div>
+
+        <div class="hero-slides" aria-hidden="true">
+            <div class="hero-slide slide-shacman active"></div>
+            <div class="hero-slide slide-zoomlion"></div>
+            <div class="hero-slide slide-shaanxi"></div>
+            <div class="hero-slide slide-dosan"></div>
+            <div class="hero-slide slide-xcmg"></div>
         </div>
     </div>
 </section>
@@ -434,19 +157,20 @@
 <!-- БЛОК О КОМПАНИИ -->
 <section class="overview" id="about" aria-labelledby="overview-title">
     <div class="container overview-inner" data-reveal>
-        <div style="flex: 1; min-width: 300px;">
-            <h2 id="overview-title" style="font-size: 2.5rem; margin-bottom: 15px; font-weight: 900;">О компании</h2>
-            <p style="color: #555; line-height: 1.8; font-size: 1.1rem; margin-bottom: 25px;">«СПЕЦТРАНС» сдаёт технику в аренду и выполняет работы в Якутии. Работаем со строительными предприятиями, малым бизнесом и частными заказчиками.</p>
-            <a href="{% url 'core:about' %}" class="text-link" style="font-weight: bold; color: #111; text-decoration: underline; text-decoration-color: #ffc107; text-underline-offset: 5px; font-size: 1.1rem;">Подробнее о компании <i class="fa-solid fa-arrow-right" style="color: #ffc107; margin-left: 5px;"></i></a>
+        <div class="overview-copy">
+            <h2 id="overview-title">О компании</h2>
+            <p>«Спецтранс» сдаёт технику в аренду и выполняет работы в Якутии. Работаем со строительными компаниями, малым бизнесом и частными заказчиками.</p>
+            <a href="{% url 'core:about' %}" class="overview-link">Подробнее о компании <span aria-hidden="true">→</span></a>
         </div>
+
         <dl class="overview-stats">
             <div>
-                <dd>20+</dd>
                 <dt>Единиц спецтехники</dt>
+                <dd>20+</dd>
             </div>
             <div>
-                <dd>6</dd>
                 <dt>Видов работ</dt>
+                <dd>6</dd>
             </div>
         </dl>
     </div>
@@ -519,11 +243,8 @@
 
 <!-- БЛОК КОНТАКТОВ -->
 <section class="section home-contacts" id="contacts" aria-labelledby="home-contacts-title">
-    <div class="container" data-reveal>
-        <h2 id="home-contacts-title">Как с нами связаться</h2>
-        <div style="position: relative; z-index: 2;">
-            {% include "core/_contact_details.html" %}
-        </div>
+    <div class="container">
+        {% include "core/_contact_details.html" with show_home_heading=True %}
     </div>
 </section>
 {% endblock %}
