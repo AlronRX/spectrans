@@ -934,6 +934,14 @@ button {
 
 .equipment-grid > .service-card {
     container: equipment-card / inline-size;
+    display: flex;
+    flex-direction: column;
+    border-radius: 14px;
+}
+
+.equipment-grid .button {
+    margin: auto 1rem 1rem;
+    justify-content: space-between;
 }
 
 .equipment-card-photo {
