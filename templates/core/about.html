@@ -197,7 +197,12 @@
     }
     
     @media (max-width: 768px) {
-        .features-grid { grid-template-columns: 1fr; }
+        .features-grid { grid-template-columns: minmax(0, 1fr); }
+        .feature-card { flex-direction: column; padding: 22px; gap: 14px; }
+        .hero-image-wrapper::before { top: 8px; left: 8px; }
+        .cta-banner { padding: 40px 16px; }
+        .btn-cta { padding: 16px 24px; font-size: 1rem; }
+        .about-page-wrapper { padding: 16px 0; overflow-wrap: anywhere; }
         .stats-grid { padding: 30px 10px; }
     }
 </style>
@@ -208,16 +213,16 @@
             
             <!-- ВЕРХНИЙ БЛОК -->
             <div style="display: flex; align-items: center; gap: 60px; flex-wrap: wrap;">
-                <div style="flex: 1; min-width: 300px;">
+                <div style="flex: 1; min-width: min(100%, 300px);">
                     <span class="section-label" style="background: #111; color: #ffc107; padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; letter-spacing: 1px;">О КОМПАНИИ</span>
-                    <h1 style="font-size: 4rem; line-height: 1; margin-top: 20px; margin-bottom: 25px; color: #111; font-weight: 900;">
+                    <h1 style="font-size: clamp(1.75rem, 8vw, 3.4rem); line-height: 1; margin-top: 20px; margin-bottom: 25px; color: #111; font-weight: 900;">
                         ООО<br><span style="color: #ffc107;">«СПЕЦТРАНС»</span>
                     </h1>
                     <p style="font-size: 1.3rem; color: #222; margin-bottom: 25px; font-weight: 600; line-height: 1.5;">
-                        Предоставляем спецтехнику в аренду на территории Республики Саха (Якутия).
+                        С 2022 года сдаём спецтехнику в аренду, перевозим грузы и выполняем подрядные работы в Якутске и близлежащих районах Республики Саха (Якутия).
                     </p>
                     <p style="color: #666; line-height: 1.8; margin-bottom: 40px; font-size: 1.05rem;">
-                        В нашем парке <strong style="color: #111; border-bottom: 2px solid #ffc107;">более 20 единиц</strong> регулярно обслуживаемой и укомплектованной техники, готовой к бесперебойной работе на вашем участке под управлением <strong style="color: #111; border-bottom: 2px solid #ffc107;">опытных машинистов</strong>. Мы предлагаем услуги спецтехники широкого назначения в аренду как крупным строительным и производственным компаниям, так и представителям малого бизнеса, а также физическим лицам.
+                        Общество с ограниченной ответственностью «СПЕЦТРАНС» входит в СРО «Объединение строителей Приамурья». В нашей команде работают опытные водители, машинисты, слесари по ремонту автотехники и разнорабочие.
                     </p>
                     <a href="{% url 'equipment:catalog' %}" style="display: inline-flex; align-items: center; gap: 10px; background: #111; color: #fff; padding: 18px 35px; font-weight: bold; border-radius: 50px; text-decoration: none; transition: 0.3s; box-shadow: 0 10px 20px rgba(0,0,0,0.1);">
                         Каталог техники <i class="fa-solid fa-arrow-right" style="color: #ffc107;"></i>
@@ -225,7 +230,7 @@
                 </div>
                 
                 <!-- Картинка с рамкой -->
-                <div style="flex: 1; min-width: 300px;" class="hero-image-wrapper">
+                <div style="flex: 1; min-width: min(100%, 300px);" class="hero-image-wrapper">
                     <img class="hero-img" src="{% static 'images/hero/zoomlion.png' %}" alt="Спецтехника">
                 </div>
             </div>
@@ -243,31 +248,31 @@
                     <div class="stat-text">Видов работ</div>
                 </div>
                 <div class="stat-item">
-                    <i class="fa-solid fa-headset stat-icon"></i>
-                    <div class="stat-number">24/7</div>
-                    <div class="stat-text">На связи</div>
+                    <i class="fa-solid fa-calendar-days stat-icon"></i>
+                    <div class="stat-number">2022</div>
+                    <div class="stat-text">Год основания</div>
                 </div>
             </div>
 
             <!-- БЛОК 2: ПОЧЕМУ ВЫБИРАЮТ НАС -->
             <div style="margin-top: 100px;">
                 <span class="section-label">ПРЕИМУЩЕСТВА</span>
-                <h2 style="font-size: 3rem; margin-bottom: 30px; color: #111; font-weight: 900;">Почему выбирают нас</h2>
+                <h2 style="font-size: clamp(1.65rem, 6vw, 3rem); margin-bottom: 30px; color: #111; font-weight: 900;">Почему выбирают нас</h2>
                 
                 <div class="features-grid">
                     <div class="feature-card">
                         <div class="feature-icon-wrapper"><i class="fa-solid fa-file-invoice-dollar feature-icon"></i></div>
                         <div>
-                            <div class="feature-title">Любые формы оплаты</div>
-                            <div class="feature-desc">Работаем с НДС и без НДС. Наличный и безналичный расчет, полный перечень бухгалтерских документов.</div>
+                            <div class="feature-title">Способы оплаты</div>
+                            <div class="feature-desc">Принимаем наличную и безналичную оплату. Работаем с НДС и без НДС.</div>
                         </div>
                     </div>
 
                     <div class="feature-card">
                         <div class="feature-icon-wrapper"><i class="fa-solid fa-clock feature-icon"></i></div>
                         <div>
-                            <div class="feature-title">Доставка в день обращения</div>
-                            <div class="feature-desc">Оперативно доставим технику на ваш объект в любую точку Якутии. Техника будет доставлена в течение суток.</div>
+                            <div class="feature-title">Работа по договору</div>
+                            <div class="feature-desc">Заключаем договор, выполняем работы в согласованные сроки и предоставляем все закрывающие документы.</div>
                         </div>
                     </div>
 
@@ -292,8 +297,8 @@
             <!-- БЛОК 3: ПРИЗЫВ К ДЕЙСТВИЮ -->
             <div class="cta-banner">
                 <div style="position: relative; z-index: 2;">
-                    <h2 style="color: #fff; font-size: 2.5rem; margin-bottom: 20px; font-weight: 900;">Нужна спецтехника для вашего объекта?</h2>
-                    <p style="color: #aaa; margin-bottom: 40px; font-size: 1.2rem;">Оставьте заявку, и мы рассчитаем стоимость работ в течение 15 минут.</p>
+                    <h2 style="color: #fff; font-size: clamp(1.4rem, 5vw, 2.5rem); margin-bottom: 20px; font-weight: 900;">Нужна спецтехника для вашего объекта?</h2>
+                    <p style="color: #aaa; margin-bottom: 40px; font-size: 1.2rem;">Оставьте заявку, и мы рассчитаем стоимость работ.</p>
                     <a href="{% url 'order_form' %}" class="btn-cta">Оставить заявку</a>
                 </div>
             </div>

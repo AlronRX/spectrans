@@ -74,6 +74,7 @@
     }
 </style>
 
+{% if request.user.is_staff and perms.orders.view_order %}
 <script>
     // --- 1. РАЗБЛОКИРОВКА ЗВУКА ---
     // Браузеры разрешают звук только после первого клика пользователя.
@@ -134,11 +135,14 @@
                     // Заполняем данными
                     let details = document.getElementById('toast-details');
                     if (details) {
-                        details.innerHTML = `
-                            <strong>👤 Клиент:</strong> ${data.latest_name}<br>
-                            <strong>📞 Телефон:</strong> <a href="tel:${data.latest_phone}">${data.latest_phone}</a><br>
-                            <strong>🛠 Услуга:</strong> ${data.latest_service}
-                        `;
+                        const phone = document.createElement('a');
+                        phone.href = 'tel:' + data.latest_phone.replace(/[^0-9+]/g, '');
+                        phone.textContent = data.latest_phone;
+                        details.replaceChildren(
+                            'Клиент: ' + data.latest_name, document.createElement('br'),
+                            'Телефон: ', phone, document.createElement('br'),
+                            'Услуга: ' + data.latest_service
+                        );
                     }
                     
                     // Показываем плашку
@@ -153,8 +157,6 @@
                     localStorage.setItem('lastKnownOrderCount', data.count);
                     lastKnownCount = data.count;
                     
-                    // Обновляем страницу ТОЛЬКО через 20 секунд, чтобы менеджер успел прочитать
-                    setTimeout(() => window.location.reload(), 20000);
                     
                 } else if (data.count < lastKnownCount) {
                     localStorage.setItem('lastKnownOrderCount', data.count);
@@ -163,4 +165,5 @@
             });
     }, 10000);
 </script>
+{% endif %}
 {% endblock %}

@@ -12,34 +12,29 @@
         <div class="services-grid equipment-grid">
             {% for machine in fleet %}
                 <article class="service-card">
-                    
-                                        {% if machine.static_image %}
-                        <!-- Сначала проверяем старую картинку, так как она точно есть -->
-                        <img class="equipment-card-photo{% if machine.photo_tone %} equipment-card-photo--{{ machine.photo_tone }}{% endif %}"
-                             src="/static/{{ machine.static_image }}"
-                             alt="{{ machine.alt }}" loading="lazy" decoding="async">
-                             
-                    {% elif machine.image %}
-                        <!-- Если старой нет, берем загруженную через админку -->
-                        <img class="equipment-card-photo{% if machine.photo_tone %} equipment-card-photo--{{ machine.photo_tone }}{% endif %}"
-                             src="{{ machine.image.url }}"
-                             alt="{{ machine.alt }}" loading="lazy" decoding="async">
-                             
+                    {% if machine.image %}
+                        <img class="equipment-card-photo" src="{{ machine.image.url }}"
+                             alt="{{ machine.alt|default:machine.name }}" loading="lazy">
+                    {% elif machine.static_image %}
+                        <img class="equipment-card-photo equipment-card-photo--{{ machine.photo_tone }}"
+                             src="{% static machine.static_image %}" alt="{{ machine.alt|default:machine.name }}" loading="lazy">
                     {% else %}
-                        <div class="equipment-card-photo" style="background: #e0e0e0; display: flex; align-items: center; justify-content: center; color: #666; font-weight: bold; min-height: 200px;">
-                            Нет фото
-                        </div>
+                        <div class="equipment-card-photo">Фото уточняйте у менеджера</div>
                     {% endif %}
-
                     <div class="equipment-card-info">
                         <h2 class="equipment-card-title">{{ machine.name }}</h2>
                         {% if machine.capacity %}
                             <span class="equipment-card-capacity">{{ machine.capacity }}</span>
                         {% endif %}
                     </div>
+                    <a class="button" href="{% url 'order_form' %}?equipment={{ machine.pk }}"
+                       aria-label="Оставить заявку на {{ machine.name }}">Оставить заявку <span aria-hidden="true">↗</span></a>
                 </article>
+            {% empty %}
+                <p>Уточните наличие техники <a href="{% url 'core:contacts' %}">у менеджера</a>.</p>
             {% endfor %}
         </div>
+        <p><a class="text-link" href="{% static 'images/equipment/ATTRIBUTION.txt' %}">Источники изображений</a></p>
     </div>
 </section>
 {% endblock %}
