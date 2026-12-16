@@ -1,32 +1,43 @@
-<div class="contact-layout">
-    <div class="contact-panel">
-        {% if show_home_heading %}
-            <h2 id="home-contacts-title">Как с нами связаться</h2>
-        {% endif %}
-        <p>Позвоните, чтобы уточнить наличие техники, стоимость и условия аренды.</p>
+<section class="section contacts" id="contacts">
+    <div class="container contact-layout">
+        <div class="contact-panel">
+            {% if show_home_heading %}
+                <h2 id="home-contacts-title">Как с нами связаться</h2>
+            {% else %}
+                <h1>Контакты</h1>
+            {% endif %}
+            <p>Позвоните, чтобы уточнить наличие техники, стоимость и условия аренды.</p>
 
-        <div class="contact-phones" role="group" aria-label="Телефоны">
-            <a href="tel:+79142210353">+7 (914) 221-03-53</a>
-            <a href="tel:+79142911755">+7 (914) 291-17-55</a>
+            <div class="contact-phones" role="group" aria-label="Телефоны">
+                <a href="tel:+79142210353">+7 (914) 221-03-53</a>
+                <a href="tel:+79142911755">+7 (914) 291-17-55</a>
+            </div>
+
+            <address>
+                <span>Якутск, Окружная дорога, 6</span>
+                <a href="mailto:spectrans_ykt28@mail.ru">spectrans_ykt28@mail.ru</a>
+                <a href="https://2gis.ru/yakutsk/firm/70000001072597732">
+                    Открыть в 2ГИС
+                </a>
+            </address>
+
+            <a href="{% url 'order_form' %}" class="button">Оставить заявку</a>
         </div>
 
-        <address>
-            <span>Якутск, Окружная дорога, 6</span>
-            <a href="mailto:spectrans_ykt28@mail.ru">spectrans_ykt28@mail.ru</a>
-            <a href="https://2gis.ru/yakutsk/firm/70000001072597732">
-                Открыть в 2ГИС
-            </a>
-        </address>
-
-        <a href="{% url 'order_form' %}" class="button">Оставить заявку</a>
+        <div class="contact-map">
+            <div class="map-cover">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22S4 14 4 10a8 8 0 1 1 16 0c0 4-8 12-8 12Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <strong>Якутск, Окружная дорога, 6</strong>
+                <span class="map-status" role="status"></span>
+                <button type="button" class="button" hidden>Повторить загрузку</button>
+                <a class="text-link" href="https://2gis.ru/yakutsk/firm/70000001072597732">Открыть в 2ГИС ↗</a>
+            </div>
+            <iframe
+                title="Спецтранс на карте 2ГИС"
+                tabindex="-1"
+                height="375"
+                data-src="https://platform.2gis.ru/api/map-constructor/widget?data=eJxNj7FOwzAYhN_lZ6xVnIaa1hIDckSpiKKkCyqoQxSbYOTGke1S2ijvwMJYQRl4Hj8SNBWIG-9Op_sa0IYLI_hE6KVwRgoL9L4Bt6kFULgSuVsZAQhqo2thXJc34KRTh9zv_bt_81_-03_4V7_ze0DAhS2MrJ3U1U8lvb7s4ZvTbOUmEZ7Hs5IzErMoqxwjeB7NyjEb4DjMbDJJpwnDOD6flQnr4TjNLFuXydP6uYjOLgBBoZU2QOEkDPNRwAHBdlpx8QI0wL9qEZRHlE139MiRalm5bkEbLqvcdZjBYNwnY4KHI0QGfUwwHoaLFoHkQIN2gWCZ16m28kjSgMod0L8mAnWw_43AVusl0IC0CGxhtFK3j0Kou859yJUV7Tcp6nii">
+            </iframe>
+        </div>
     </div>
-
-    <div class="contact-map">
-        <iframe
-            title="Спецтранс на карте 2ГИС"
-            width="100%"
-            height="375"
-            src="https://platform.2gis.ru/api/map-constructor/widget?data=eJxNj7FOwzAYhN_lZ6xVnIaa1hIDckSpiKKkCyqoQxSbYOTGke1S2ijvwMJYQRl4Hj8SNBWIG-9Op_sa0IYLI_hE6KVwRgoL9L4Bt6kFULgSuVsZAQhqo2thXJc34KRTh9zv_bt_81_-03_4V7_ze0DAhS2MrJ3U1U8lvb7s4ZvTbOUmEZ7Hs5IzErMoqxwjeB7NyjEb4DjMbDJJpwnDOD6flQnr4TjNLFuXydP6uYjOLgBBoZU2QOEkDPNRwAHBdlpx8QI0wL9qEZRHlE139MiRalm5bkEbLqvcdZjBYNwnY4KHI0QGfUwwHoaLFoHkQIN2gWCZ16m28kjSgMod0L8mAnWw_43AVusl0IC0CGxhtFK3j0Kou859yJUV7Tcp6nii">
-        </iframe>
-    </div>
-</div>
+</section>

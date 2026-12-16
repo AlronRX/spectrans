@@ -1,40 +1,30 @@
 {% extends "base.html" %}
 {% load static %}
-
 {% block title %}Каталог спецтехники — СПЕЦТРАНС{% endblock %}
-
 {% block content %}
-<section class="section" aria-labelledby="equipment-title">
+<section class="section catalog">
     <div class="container">
-        <span class="section-label">НАШ АВТОПАРК</span>
-        <h1 id="equipment-title">Каталог спецтехники</h1>
-
-        <div class="services-grid equipment-grid">
+        <h1>Каталог спецтехники</h1>
+        {% if categories %}
+        <nav class="filters" aria-label="Виды техники">
+            <a href="{% url 'equipment:catalog' %}"{% if not current %} aria-current="page"{% endif %}>Вся техника</a>
+            {% for category in categories %}
+                <a href="?type={{ category|urlencode }}"{% if current == category %} aria-current="page"{% endif %}>{{ category }}</a>
+            {% endfor %}
+        </nav>
+        {% endif %}
+        <div class="fleet-grid">
             {% for machine in fleet %}
-                <article class="service-card">
-                    {% if machine.image %}
-                        <img class="equipment-card-photo" src="{{ machine.image.url }}"
-                             alt="{{ machine.alt|default:machine.name }}" loading="lazy">
-                    {% elif machine.static_image %}
-                        <img class="equipment-card-photo equipment-card-photo--{{ machine.photo_tone }}"
-                             src="{% static machine.static_image %}" alt="{{ machine.alt|default:machine.name }}" loading="lazy">
-                    {% else %}
-                        <div class="equipment-card-photo">Фото уточняйте у менеджера</div>
-                    {% endif %}
-                    <div class="equipment-card-info">
-                        <h2 class="equipment-card-title">{{ machine.name }}</h2>
-                        {% if machine.capacity %}
-                            <span class="equipment-card-capacity">{{ machine.capacity }}</span>
-                        {% endif %}
-                    </div>
-                    <a class="button" href="{% url 'order_form' %}?equipment={{ machine.pk }}"
-                       aria-label="Оставить заявку на {{ machine.name }}">Оставить заявку <span aria-hidden="true">↗</span></a>
-                </article>
+                {% include "equipment/_card.html" with catalog=True %}
             {% empty %}
-                <p>Уточните наличие техники <a href="{% url 'core:contacts' %}">у менеджера</a>.</p>
+                <p>Уточните наличие техники <a class="text-link" href="{% url 'core:contacts' %}">у менеджера</a>.</p>
             {% endfor %}
         </div>
-        <p><a class="text-link" href="{% static 'images/equipment/ATTRIBUTION.txt' %}">Источники изображений</a></p>
+        <div class="services-request">
+            <p>Нужна помощь с выбором техники?</p>
+            <a href="tel:+79142210353" class="button">+7 (914) 221-03-53</a>
+        </div>
+        <a class="sources" href="{% static 'images/equipment/ATTRIBUTION.txt' %}">Источники изображений</a>
     </div>
 </section>
 {% endblock %}

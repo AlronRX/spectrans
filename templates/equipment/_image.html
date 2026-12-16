@@ -1,0 +1,8 @@
+{% load static %}
+{% if machine.image %}
+    <img src="{{ machine.image.url }}" alt="{{ machine.alt|default:machine.name }}" loading="lazy">
+{% elif machine.static_image %}
+    <img class="tone-{{ machine.photo_tone }}" src="{% static machine.static_image %}" alt="{{ machine.alt|default:machine.name }}" loading="lazy">
+{% else %}
+    <span>Фото уточняйте у менеджера</span>
+{% endif %}

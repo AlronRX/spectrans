@@ -16,3 +16,16 @@ class Equipment(models.Model):
 
     def __str__(self):
         return self.name
+
+    @property
+    def category(self):
+        # Keep new admin entries visible even when the name doesn't match a known type.
+        name = self.name.casefold()
+        for word, label in (
+            ("самосвал", "Самосвалы"), ("экскаватор", "Экскаваторы"),
+            ("погрузчик", "Погрузчики"), ("бульдозер", "Бульдозеры"),
+            ("каток", "Катки"), ("бетоносмеситель", "Бетоносмесители"),
+        ):
+            if word in name:
+                return label
+        return "Другая техника"
