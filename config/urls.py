@@ -12,7 +12,7 @@ urlpatterns = [
     path("portfolio/", include("portfolio.urls")),
     
     # ВОТ ЭТА СТРОЧКА ДОЛЖНА БЫТЬ ЗДЕСЬ
-    path('admin-check-new-orders/', order_views.check_new_orders, name='check_new_orders'),
+    path('admin-check-new-orders/', admin.site.admin_view(order_views.check_new_orders), name='check_new_orders'),
 ]
 
 if settings.DEBUG:

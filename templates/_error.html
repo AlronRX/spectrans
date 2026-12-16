@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} — {{ heading }} · СПЕЦТРАНС{% endblock %}
+{% block content %}
+<section class="section error-page">
+    <div class="container">
+        <p class="eyebrow">Ошибка {{ code }}</p>
+        <h1>{{ heading }}</h1>
+        <p class="lead">{{ hint }}</p>
+        <div class="buttons">
+            <a class="button" href="{% url 'core:home' %}">На главную {% include "_arrow.html" %}</a>
+            <a class="text-link" href="tel:+79142210353">+7 (914) 221-03-53</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -9,7 +9,7 @@
         <div class="services-intro">
             <div class="services-intro-copy">
                 <h1 id="services-title">Услуги спецтехники</h1>
-                <p>Работаем в Якутске и по Республике Саха (Якутия).</p>
+                <p>Работаем в Якутске и ближайших районах Якутии.</p>
                 <nav class="services-jump" aria-label="Группы услуг">
                     <a href="#services-on-site">Работы на площадке <span aria-hidden="true">↓</span></a>
                     <a href="#services-transport">Перевозка и вывоз <span aria-hidden="true">↓</span></a>
@@ -29,6 +29,7 @@
                     <div class="services-card-copy">
                         <h3>Погрузочно-разгрузочные работы</h3>
                         <p>Грузим и выгружаем материалы на строительных и производственных площадках.</p>
+                        <a class="text-link" href="{% url 'order_form' %}?service=loading">Заказать услугу {% include "_arrow.html" %}</a>
                     </div>
                 </article>
                 <article class="service-card" data-reveal>
@@ -37,14 +38,16 @@
                     <div class="services-card-copy">
                         <h3>Земляные работы</h3>
                         <p>Разрабатываем грунт и выравниваем площадки перед строительством.</p>
+                        <a class="text-link" href="{% url 'order_form' %}?service=earthworks">Заказать услугу {% include "_arrow.html" %}</a>
                     </div>
                 </article>
-                <article class="service-card" data-reveal>
+                <article id="snow" class="service-card" data-reveal>
                     <img class="services-photo services-photo--snow" src="{% static 'images/services/snow-removal.webp' %}"
                          alt="Фронтальный погрузчик расчищает заснеженную дорогу" loading="lazy" decoding="async">
                     <div class="services-card-copy">
                         <h3>Уборка снега</h3>
                         <p>Расчищаем площадки и подъездные пути, чтобы восстановить проезд.</p>
+                        <a class="text-link" href="{% url 'order_form' %}?service=snow-removal">Заказать услугу {% include "_arrow.html" %}</a>
                     </div>
                 </article>
             </div>
@@ -58,6 +61,7 @@
                     <div class="services-card-copy">
                         <h3>Перевозка спецтехники</h3>
                         <p>Доставляем машины на объект и перевозим их между площадками.</p>
+                        <a class="text-link" href="{% url 'order_form' %}?service=equipment-transport">Заказать услугу {% include "_arrow.html" %}</a>
                     </div>
                 </article>
                 <article class="service-card" data-reveal>
@@ -66,6 +70,7 @@
                     <div class="services-card-copy">
                         <h3>Вывоз строительного мусора</h3>
                         <p>Забираем и вывозим отходы со строительных и ремонтных площадок.</p>
+                        <a class="text-link" href="{% url 'order_form' %}?service=debris-removal">Заказать услугу {% include "_arrow.html" %}</a>
                     </div>
                 </article>
                 <article class="service-card" data-reveal>
@@ -74,6 +79,7 @@
                     <div class="services-card-copy">
                         <h3>Перевозка песка и грунта</h3>
                         <p>Доставляем сыпучие материалы на объект и перевозим грунт.</p>
+                        <a class="text-link" href="{% url 'order_form' %}?service=sand-transport">Заказать услугу {% include "_arrow.html" %}</a>
                     </div>
                 </article>
             </div>

@@ -30,6 +30,7 @@ class Order(models.Model):
         verbose_name="Статус"
     )
     consent = models.BooleanField(default=False, verbose_name="Согласие с политикой конфиденциальности")
+    submission_id = models.UUIDField(unique=True, null=True, editable=False)
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата создания")
 
     class Meta:

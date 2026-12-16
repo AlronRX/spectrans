@@ -1,0 +1,16 @@
+<nav class="facts" aria-label="О компании в цифрах">
+    <div class="container">
+        <a href="{% url 'equipment:catalog' %}">
+            <svg viewBox="0 0 48 48" class="icon" aria-hidden="true"><path fill="var(--accent)" d="M3 10h27l-5 16H8Z"/><path d="M3 10h30M8 26v7h2m10 0h10m10 0h4V22l-5-8h-9v12H7m24-4h12"/><circle cx="15" cy="34" r="5"/><circle cx="35" cy="34" r="5"/></svg>
+            <span><strong>20+</strong> единиц техники</span>
+        </a>
+        <a href="{% url 'core:services' %}">
+            <svg viewBox="0 0 48 48" class="icon" aria-hidden="true"><path d="M6 31c0-9 5-15 13-17m10 0c8 2 13 8 13 17M4 31h40v6H4z"/><path fill="var(--accent)" d="m18 11 2 13h8l2-13z"/></svg>
+            <span><strong>6</strong> видов работ</span>
+        </a>
+        <a href="{% url 'core:about' %}">
+            <svg viewBox="0 0 48 48" class="icon" aria-hidden="true"><rect x="6" y="10" width="36" height="31" rx="4"/><path d="M6 19h36M15 6v8M33 6v8"/><path fill="var(--accent)" d="M13 25h8v9h-8z"/></svg>
+            <span><strong>2022</strong> год основания</span>
+        </a>
+    </div>
+</nav>
