@@ -33,7 +33,13 @@
                 {% for field in form.visible_fields %}
                     {% if field.name == "consent" %}
                     <div class="full">
-                        <label class="consent">{{ field }} {{ field.label }} *</label>
+                        <div class="consent">
+                            {{ field }}
+                            <div>
+                                <label for="{{ field.id_for_label }}">Я даю согласие на обработку персональных данных *</label>
+                                <a href="{% url 'core:privacy' %}" target="_blank" rel="noopener">Политика обработки персональных данных <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
                         {{ field.errors }}
                     </div>
                     {% else %}
