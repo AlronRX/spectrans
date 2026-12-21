@@ -18,6 +18,14 @@ class WebsiteTests(TestCase):
                 self.assertEqual(self.client.get(path).status_code, 200)
         self.assertContains(self.client.get("/about/"), "Объединение строителей Приамурья")
 
+    def test_privacy_policy(self):
+        for path in ("/", "/equipment/", "/order/"):
+            self.assertContains(self.client.get(path), 'href="/privacy/"', count=2 if path == "/order/" else 1)
+        policy = self.client.get("/privacy/")
+        self.assertContains(policy, "https://spectrans14.ru")
+        self.assertContains(policy, "8. Заключительные положения")
+        self.assertNotContains(policy, "____")
+
     def test_catalog(self):
         response = self.client.get("/equipment/")
         self.assertContains(response, "15–17 т")
